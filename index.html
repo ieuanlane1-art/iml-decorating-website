@@ -94,50 +94,7 @@ quoteForm.addEventListener('submit',async e=>{
  }finally{submitButton.disabled=false;submitButton.innerHTML=originalButton;}
 });
 </script>
-<script>
-// Load the live IML project gallery from the photo manager.
-(async function loadIMLProjectGallery(){
-  const gallery = document.querySelector('#projects .project-grid');
-  if (!gallery) return;
 
-  try {
-    const response = await fetch('https://iml-photo-manager.imldecoratingservices.workers.dev/api/gallery');
-    if (!response.ok) return;
-
-    const data = await response.json();
-    if (!Array.isArray(data.photos) || data.photos.length === 0) return;
-
-    const cards = data.photos.map((photo) => {
-      const article = document.createElement('article');
-      article.className = 'project';
-
-      const img = document.createElement('img');
-      img.src = photo.url;
-      img.alt = 'IML Decorating Services project photograph';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-
-      const caption = document.createElement('div');
-      caption.className = 'project-caption';
-
-      const category = document.createElement('small');
-      category.textContent = 'IML Decorating Services';
-
-      const title = document.createElement('b');
-      title.textContent = 'Recent project';
-
-      caption.append(category, title);
-      article.append(img, caption);
-      return article;
-    });
-
-    gallery.replaceChildren(...cards);
-  } catch (error) {
-    // Keep the existing homepage gallery visible if the photo feed is unavailable.
-    console.error('Unable to load the IML project gallery:', error);
-  }
-})();
- </script>
 <script>
 document.querySelector('.about-art img').src =
 'https://iml-photo-manager.imldecoratingservices.workers.dev/photo/f3e9d84c-5f8d-4f7b-948b-c84e42bd6315.jpg';
@@ -224,7 +181,7 @@ document.querySelector('.about-art img').src =
     `);
   }
 
-<script>
+
 
   // Load photographs from the photo manager
   async function loadGallery() {
@@ -377,6 +334,5 @@ document.querySelector('.about-art img').src =
   }
 })();
  </script>
-</script>
 
 </body></html>
