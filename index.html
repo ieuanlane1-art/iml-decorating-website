@@ -113,7 +113,7 @@ document.querySelector('.about-art img').src =
 #gallery .gallery-view-all{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;border:0;border-radius:8px;aspect-ratio:4/3;padding:22px;background:#173e58;color:#fff;text-align:center;cursor:pointer}
 #gallery .gallery-view-all img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:transform .4s}
 #gallery .gallery-view-all:hover img{transform:scale(1.05)}
-#gallery .gallery-view-all:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,46,67,.12) 0%,rgba(16,46,67,.62) 100%)}
+#gallery .gallery-view-all:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,46,67,.08) 0%,rgba(16,46,67,.42) 100%)}
 #gallery .gallery-view-all span{position:relative;z-index:1}
 #gallery .gallery-view-all .view-label{font-size:1.15rem;font-weight:750}
 #gallery .gallery-view-all .view-sub{font-size:.84rem;color:#e5d6a9}
@@ -214,7 +214,7 @@ document.querySelector('.about-art img').src =
         card.appendChild(img);card.addEventListener('click',()=>openViewer(i));grid.appendChild(card);
       }
       const tile=document.createElement('button');tile.type='button';tile.className='gallery-view-all';
-      const tileImage=document.createElement('img');tileImage.src=allPhotos[Math.min(5,allPhotos.length-1)];tileImage.alt='';tileImage.loading='lazy';
+      const tileImage=document.createElement('img');tileImage.src=allPhotos[0];tileImage.alt='';tileImage.loading='lazy';
       const label=document.createElement('span');label.className='view-label';label.textContent='View full gallery';
       const sub=document.createElement('span');sub.className='view-sub';sub.textContent='Explore all our project photos';
       const arrow=document.createElement('span');arrow.className='view-arrow';arrow.textContent='→';
