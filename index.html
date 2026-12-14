@@ -143,4 +143,133 @@ document.querySelector('.about-art img').src =
 'https://iml-photo-manager.imldecoratingservices.workers.dev/photo/f3e9d84c-5f8d-4f7b-948b-c84e42bd6315.jpg';
 </script>
 
+<style>
+  #gallery {
+    padding: 90px 6%;
+    background: #f7f7f5;
+    scroll-margin-top: 80px;
+  }
+  #gallery .gallery-heading {
+    text-align: center;
+    margin: 0 auto 38px;
+  }
+  #gallery .gallery-heading h2 {
+    color: #14243a;
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 12px;
+  }
+  #gallery .gallery-heading p {
+    color: #68717c;
+  }
+  #gallery .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    max-width: 1250px;
+    margin: auto;
+  }
+  #gallery .gallery-card {
+    overflow: hidden;
+    border-radius: 8px;
+    background: white;
+    aspect-ratio: 4 / 3;
+  }
+  #gallery .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+  }
+  #gallery .gallery-card:hover img {
+    transform: scale(1.04);
+  }
+  #gallery .gallery-message {
+    text-align: center;
+    color: #68717c;
+    padding: 30px 10px;
+    grid-column: 1 / -1;
+  }
+</style>
+
+<script>
+(function () {
+  const nav = document.querySelector('.nav-links');
+  const projects = document.querySelector('#projects');
+
+  if (!nav || !projects) return;
+
+  // Add the Gallery navigation tab
+  if (!nav.querySelector('a[href="#gallery"]')) {
+    const link = document.createElement('a');
+    link.href = '#gallery';
+    link.textContent = 'Gallery';
+    const workLink = nav.querySelector('a[href="#projects"]');
+    if (workLink) workLink.insertAdjacentElement('afterend', link);
+    else nav.insertBefore(link, nav.firstChild);
+  }
+
+  // Create the Gallery section
+  if (!document.querySelector('#gallery')) {
+    projects.insertAdjacentHTML('afterend', `
+      <section id="gallery">
+        <div class="gallery-heading">
+          <h2>Our Gallery</h2>
+          <p>A collection of our decorating projects and finished work.</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <p class="gallery-message">Loading photographs...</p>
+        </div>
+      </section>
+    `);
+  }
+
+  // Load photographs from the photo manager
+  async function loadGallery() {
+    const grid = document.querySelector('#galleryGrid');
+    if (!grid) return;
+
+    try {
+      const response = await fetch(
+        'https://iml-photo-manager.imldecoratingservices.workers.dev/api/gallery'
+      );
+
+      if (!response.ok) throw new Error('Gallery could not be loaded');
+
+      const data = await response.json();
+      const photos = Array.isArray(data) ? data : (data.photos || []);
+
+      grid.innerHTML = '';
+
+      const usablePhotos = photos
+        .map(photo => typeof photo === 'string' ? photo : (photo.url || photo.src || photo.imageUrl))
+        .filter(Boolean);
+
+      if (!usablePhotos.length) {
+        grid.innerHTML = '<p class="gallery-message">New project photographs will appear here soon.</p>';
+        return;
+      }
+
+      usablePhotos.forEach(url => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'IML Decorating Services project';
+        img.loading = 'lazy';
+
+        card.appendChild(img);
+        grid.appendChild(card);
+      });
+
+    } catch (error) {
+      grid.innerHTML = '<p class="gallery-message">The gallery is temporarily unavailable. Please try again shortly.</p>';
+    }
+  }
+
+  loadGallery();
+})();
+</script>
+
 </body></html>
