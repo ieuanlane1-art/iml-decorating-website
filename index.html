@@ -272,4 +272,108 @@ document.querySelector('.about-art img').src =
 })();
 </script>
 
+<style>
+/* IML Google Reviews */
+.iml-reviews {
+  background: #101D35;
+  color: #fff;
+  border: 1px solid #C5A45B;
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  max-width: 850px;
+  margin: 70px auto;
+  box-sizing: border-box;
+}
+.iml-reviews .review-brand {
+  color: #D6B66D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.iml-reviews h2 {
+  color: #fff;
+  font-size: clamp(26px, 5vw, 36px);
+  margin: 0 0 14px;
+}
+.iml-reviews .review-score {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.iml-reviews .review-score span {
+  color: #C5A45B;
+  font-size: 20px;
+}
+.iml-reviews .review-stars {
+  color: #D6B66D;
+  font-size: 34px;
+  letter-spacing: 5px;
+  margin: 12px 0 4px;
+}
+.iml-reviews .review-caption {
+  color: #D5D9E2;
+  font-size: 14px;
+}
+.iml-reviews .review-divider {
+  border: 0;
+  border-top: 1px solid #59647A;
+  margin: 26px 0;
+}
+.iml-reviews .review-button {
+  display: inline-block;
+  background: #C5A45B;
+  color: #101D35;
+  padding: 15px 25px;
+  border-radius: 5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .2s;
+}
+.iml-reviews .review-button:hover {
+  background: #D6B66D;
+  transform: translateY(-2px);
+}
+@media(max-width:600px) {
+  .iml-reviews {
+    margin: 45px 17px;
+    padding: 38px 18px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  if (document.querySelector('.iml-reviews')) return;
+
+  const section = document.createElement('section');
+  section.className = 'iml-reviews';
+
+  section.innerHTML = `
+    <div class="review-brand">IML DECORATING SERVICES</div>
+    <h2>Our customers rate us</h2>
+    <div class="review-score">5.0 <span>/ 5</span></div>
+    <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+    <div class="review-caption">Rated on Google</div>
+    <hr class="review-divider">
+    <a class="review-button"
+       href="https://g.page/r/CUIM9kKO752UECA/review"
+       target="_blank"
+       rel="noopener noreferrer">
+       Leave us a Google Review ↗
+    </a>
+  `;
+
+  const contact = document.querySelector('#contact');
+  const footer = document.querySelector('footer');
+
+  if (contact) {
+    contact.parentNode.insertBefore(section, contact);
+  } else if (footer) {
+    footer.parentNode.insertBefore(section, footer);
+  }
+})();
+</script>
+
 </body></html>
