@@ -101,132 +101,128 @@ document.querySelector('.about-art img').src =
 </script>
 
 <style>
-  #gallery {
-    padding: 90px 6%;
-    background: #f7f7f5;
-    scroll-margin-top: 80px;
-  }
-  #gallery .gallery-heading {
-    text-align: center;
-    margin: 0 auto 38px;
-  }
-  #gallery .gallery-heading h2 {
-    color: #14243a;
-    font-size: clamp(30px, 5vw, 46px);
-    margin-bottom: 12px;
-  }
-  #gallery .gallery-heading p {
-    color: #68717c;
-  }
-  #gallery .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 18px;
-    max-width: 1250px;
-    margin: auto;
-  }
-  #gallery .gallery-card {
-    overflow: hidden;
-    border-radius: 8px;
-    background: white;
-    aspect-ratio: 4 / 3;
-  }
-  #gallery .gallery-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .4s ease;
-  }
-  #gallery .gallery-card:hover img {
-    transform: scale(1.04);
-  }
-  #gallery .gallery-message {
-    text-align: center;
-    color: #68717c;
-    padding: 30px 10px;
-    grid-column: 1 / -1;
-  }
+#gallery{padding:90px 6%;background:#f7f7f5;scroll-margin-top:80px}
+#gallery .gallery-heading{text-align:center;margin:0 auto 38px}
+#gallery .gallery-heading h2{color:#173e58;font-size:clamp(30px,5vw,46px);margin:10px 0 12px;letter-spacing:-.035em}
+#gallery .gallery-heading p{color:#68717c}
+#gallery .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1250px;margin:auto}
+#gallery .gallery-card{position:relative;display:block;padding:0;overflow:hidden;border:0;border-radius:8px;background:#dfe3e4;aspect-ratio:4/3;cursor:pointer;text-align:left}
+#gallery .gallery-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+#gallery .gallery-card:hover img{transform:scale(1.045)}
+#gallery .gallery-card:focus-visible,#gallery .gallery-view-all:focus-visible{outline:3px solid #c5a34c;outline-offset:3px}
+#gallery .gallery-view-all{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;border:0;border-radius:8px;aspect-ratio:4/3;padding:22px;background:#173e58;color:#fff;text-align:center;cursor:pointer}
+#gallery .gallery-view-all img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;transition:transform .4s}
+#gallery .gallery-view-all:hover img{transform:scale(1.05)}
+#gallery .gallery-view-all:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(16,46,67,.72),rgba(16,46,67,.88))}
+#gallery .gallery-view-all span{position:relative;z-index:1}
+#gallery .gallery-view-all .view-label{font-size:1.15rem;font-weight:750}
+#gallery .gallery-view-all .view-sub{font-size:.84rem;color:#e5d6a9}
+#gallery .gallery-view-all .view-arrow{display:grid;place-items:center;width:42px;height:42px;border:1px solid #c5a34c;border-radius:50%;color:#e5d6a9;font-size:1.3rem}
+#gallery .gallery-message{text-align:center;color:#68717c;padding:30px 10px;grid-column:1/-1}
+#gallery-lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,17,27,.94)}
+#gallery-lightbox.is-open{display:flex}
+#gallery-lightbox .lightbox-inner{position:relative;width:min(1100px,100%);height:min(82vh,820px);display:flex;align-items:center;justify-content:center}
+#gallery-lightbox .lightbox-image{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:5px;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+#gallery-lightbox button{position:absolute;z-index:2;display:grid;place-items:center;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(10,25,38,.55);color:#fff;cursor:pointer}
+#gallery-lightbox .lightbox-close{top:-8px;right:0;width:44px;height:44px;font-size:1.5rem}
+#gallery-lightbox .lightbox-prev,#gallery-lightbox .lightbox-next{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.8rem}
+#gallery-lightbox .lightbox-prev{left:10px}#gallery-lightbox .lightbox-next{right:10px}
+#gallery-lightbox .lightbox-count{position:absolute;bottom:-48px;left:50%;transform:translateX(-50%);padding:7px 15px;border-radius:30px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem;white-space:nowrap}
+@media(max-width:700px){#gallery{padding:70px 17px}#gallery .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gallery .gallery-card,#gallery .gallery-view-all{border-radius:6px}#gallery-lightbox{padding:12px}#gallery-lightbox .lightbox-inner{height:75vh}#gallery-lightbox .lightbox-prev,#gallery-lightbox .lightbox-next{width:40px;height:40px;background:rgba(10,25,38,.72)}#gallery-lightbox .lightbox-prev{left:5px}#gallery-lightbox .lightbox-next{right:5px}#gallery-lightbox .lightbox-close{top:-3px;right:2px}}
 </style>
 
 <script>
-(function () {
-  const nav = document.querySelector('.nav-links');
-  const projects = document.querySelector('#projects');
-
-  if (!nav || !projects) return;
-
-  // Add the Gallery navigation tab
-  if (!nav.querySelector('a[href="#gallery"]')) {
-    const link = document.createElement('a');
-    link.href = '#gallery';
-    link.textContent = 'Gallery';
-    const workLink = nav.querySelector('a[href="#projects"]');
-    if (workLink) workLink.insertAdjacentElement('afterend', link);
-    else nav.insertBefore(link, nav.firstChild);
+(function(){
+  const nav=document.querySelector('.nav-links');
+  const projects=document.querySelector('#projects');
+  if(!nav||!projects)return;
+  if(!nav.querySelector('a[href="#gallery"]')){
+    const link=document.createElement('a');link.href='#gallery';link.textContent='Gallery';
+    const workLink=nav.querySelector('a[href="#projects"]');
+    if(workLink)workLink.insertAdjacentElement('afterend',link);else nav.insertBefore(link,nav.firstChild);
   }
-
-  // Create the Gallery section
-  if (!document.querySelector('#gallery')) {
-    projects.insertAdjacentHTML('afterend', `
+  if(!document.querySelector('#gallery')){
+    projects.insertAdjacentHTML('afterend',`
       <section id="gallery">
         <div class="gallery-heading">
+          <span class="eyebrow">A closer look</span>
           <h2>Our Gallery</h2>
-          <p>A collection of our decorating projects and finished work.</p>
+          <p>A closer look at the spaces we’ve transformed.</p>
         </div>
-        <div class="gallery-grid" id="galleryGrid">
-          <p class="gallery-message">Loading photographs...</p>
-        </div>
-      </section>
-    `);
+        <div class="gallery-grid" id="galleryGrid"><p class="gallery-message">Loading photographs...</p></div>
+      </section>`);
   }
-
-
-
-  // Load photographs from the photo manager
-  async function loadGallery() {
-    const grid = document.querySelector('#galleryGrid');
-    if (!grid) return;
-
-    try {
-      const response = await fetch(
-        'https://iml-photo-manager.imldecoratingservices.workers.dev/api/gallery'
-      );
-
-      if (!response.ok) throw new Error('Gallery could not be loaded');
-
-      const data = await response.json();
-      const photos = Array.isArray(data) ? data : (data.photos || []);
-
-      grid.innerHTML = '';
-
-      const usablePhotos = photos
-        .map(photo => typeof photo === 'string' ? photo : (photo.url || photo.src || photo.imageUrl))
-        .filter(Boolean);
-
-      if (!usablePhotos.length) {
-        grid.innerHTML = '<p class="gallery-message">New project photographs will appear here soon.</p>';
-        return;
+  if(!document.querySelector('#gallery-lightbox')){
+    document.body.insertAdjacentHTML('beforeend',`
+      <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Project photo gallery">
+        <div class="lightbox-inner">
+          <button class="lightbox-close" type="button" aria-label="Close gallery">×</button>
+          <button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+          <img class="lightbox-image" alt="IML Decorating Services project">
+          <button class="lightbox-next" type="button" aria-label="Next photo">›</button>
+          <div class="lightbox-count" aria-live="polite"></div>
+        </div>
+      </div>`);
+  }
+  const viewer=document.querySelector('#gallery-lightbox');
+  const viewerImage=viewer.querySelector('.lightbox-image');
+  const counter=viewer.querySelector('.lightbox-count');
+  let allPhotos=[],activeIndex=0,touchStartX=0;
+  function showPhoto(index){
+    if(!allPhotos.length)return;
+    activeIndex=(index+allPhotos.length)%allPhotos.length;
+    viewerImage.src=allPhotos[activeIndex];
+    counter.textContent=(activeIndex+1)+' / '+allPhotos.length;
+  }
+  function openViewer(index){
+    showPhoto(index);viewer.classList.add('is-open');document.body.style.overflow='hidden';
+    viewer.querySelector('.lightbox-close').focus();
+  }
+  function closeViewer(){
+    viewer.classList.remove('is-open');document.body.style.overflow='';
+  }
+  viewer.querySelector('.lightbox-close').addEventListener('click',closeViewer);
+  viewer.querySelector('.lightbox-prev').addEventListener('click',()=>showPhoto(activeIndex-1));
+  viewer.querySelector('.lightbox-next').addEventListener('click',()=>showPhoto(activeIndex+1));
+  viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});
+  document.addEventListener('keydown',e=>{
+    if(!viewer.classList.contains('is-open'))return;
+    if(e.key==='Escape')closeViewer();
+    if(e.key==='ArrowLeft')showPhoto(activeIndex-1);
+    if(e.key==='ArrowRight')showPhoto(activeIndex+1);
+  });
+  viewer.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+  viewer.addEventListener('touchend',e=>{
+    const delta=e.changedTouches[0].screenX-touchStartX;
+    if(Math.abs(delta)>45)showPhoto(activeIndex+(delta<0?1:-1));
+  },{passive:true});
+  async function loadGallery(){
+    const grid=document.querySelector('#galleryGrid');if(!grid)return;
+    try{
+      const response=await fetch('https://iml-photo-manager.imldecoratingservices.workers.dev/api/gallery');
+      if(!response.ok)throw new Error('Gallery could not be loaded');
+      const data=await response.json();
+      const photos=Array.isArray(data)?data:(data.photos||[]);
+      allPhotos=photos.map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean);
+      grid.innerHTML='';
+      if(!allPhotos.length){grid.innerHTML='<p class="gallery-message">New project photographs will appear here soon.</p>';return;}
+      const previewCount=Math.min(5,allPhotos.length);
+      for(let i=0;i<previewCount;i++){
+        const card=document.createElement('button');card.type='button';card.className='gallery-card';
+        card.setAttribute('aria-label','Open project photo '+(i+1));
+        const img=document.createElement('img');img.src=allPhotos[i];img.alt='IML Decorating Services project';img.loading='lazy';
+        card.appendChild(img);card.addEventListener('click',()=>openViewer(i));grid.appendChild(card);
       }
-
-      usablePhotos.forEach(url => {
-        const card = document.createElement('div');
-        card.className = 'gallery-card';
-
-        const img = document.createElement('img');
-        img.src = url;
-        img.alt = 'IML Decorating Services project';
-        img.loading = 'lazy';
-
-        card.appendChild(img);
-        grid.appendChild(card);
-      });
-
-    } catch (error) {
-      grid.innerHTML = '<p class="gallery-message">The gallery is temporarily unavailable. Please try again shortly.</p>';
+      const tile=document.createElement('button');tile.type='button';tile.className='gallery-view-all';
+      const tileImage=document.createElement('img');tileImage.src=allPhotos[Math.min(5,allPhotos.length-1)];tileImage.alt='';tileImage.loading='lazy';
+      const label=document.createElement('span');label.className='view-label';label.textContent='View full gallery';
+      const sub=document.createElement('span');sub.className='view-sub';sub.textContent='Explore all our project photos';
+      const arrow=document.createElement('span');arrow.className='view-arrow';arrow.textContent='→';
+      tile.append(tileImage,label,sub,arrow);tile.addEventListener('click',()=>openViewer(0));grid.appendChild(tile);
+    }catch(error){
+      grid.innerHTML='<p class="gallery-message">The gallery is temporarily unavailable. Please try again shortly.</p>';
     }
   }
-
   loadGallery();
 })();
 </script>
