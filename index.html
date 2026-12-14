@@ -362,68 +362,94 @@ document.querySelector('.about-art img').src =
 </style>
 <script>
 /* IML PUBLIC TESTIMONIALS SWIPE CAROUSEL */
+.iml-testimonials{background:#f5f6f6;padding:76px 0}
+.iml-testimonials .container{width:min(100% - 44px,1180px);margin:0 auto}
+.iml-testimonials .testimonials-heading{text-align:center;margin:0 auto 30px;max-width:650px}
+.iml-testimonials .eyebrow{color:#b99750;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:800}
+.iml-testimonials h2{color:#173e58;font-size:clamp(1.8rem,3vw,2.6rem);margin:10px 0}
+.iml-testimonials .intro{color:#687781;margin:0}
+.iml-testimonials .testimonial-grid{display:flex;gap:17px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none}
+.iml-testimonials .testimonial-grid::-webkit-scrollbar{display:none}
+.iml-testimonials .testimonial-card{box-sizing:border-box;flex:0 0 calc((100% - 34px)/3);min-width:0;background:#fff;border:1px solid #e3e7e8;border-radius:8px;padding:25px;box-shadow:0 8px 26px rgba(16,46,67,.045);scroll-snap-align:start}
+.iml-testimonials .testimonial-stars{color:#bd9a52;letter-spacing:3px;font-size:1.05rem;margin-bottom:13px}
+.iml-testimonials .testimonial-text{color:#4d5b64;line-height:1.7;margin:0 0 20px;white-space:pre-wrap}
+.iml-testimonials .testimonial-name{color:#173e58;font-weight:750}
+.iml-testimonials .testimonial-label{display:block;color:#879198;font-size:.72rem;margin-top:4px}
+.iml-testimonials .carousel-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.iml-testimonials .carousel-arrow{width:42px;height:42px;border:1px solid #d7dddf;border-radius:50%;background:#fff;color:#173e58;font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.iml-testimonials .carousel-arrow:hover{border-color:#c5a34c;background:#fffdf8}
+.iml-testimonials .carousel-arrow:focus-visible{outline:3px solid #c5a34c;outline-offset:3px}
+.iml-testimonials .swipe-hint{text-align:center;color:#879198;font-size:.76rem;margin:12px 0 0}
+@media(max-width:700px){
+  .iml-testimonials{padding:58px 0}
+  .iml-testimonials .testimonial-grid{gap:13px}
+  .iml-testimonials .testimonial-card{flex-basis:88%;padding:25px}
+  .iml-testimonials .container{width:calc(100% - 34px)}
+}
+@media(prefers-reduced-motion:reduce){.iml-testimonials .testimonial-grid{scroll-behavior:auto}}
+</style>
+<script>
+/* Load approved dashboard testimonials and provide touch + button navigation. */
 (async function(){
+  const googleReviews=document.querySelector('.iml-reviews');
+  const contact=document.querySelector('#contact');
+  const section=document.createElement('section');
+  section.className='iml-testimonials';
+  section.setAttribute('aria-label','Customer testimonials');
+  const container=document.createElement('div');
+  container.className='container';
+  container.innerHTML='<div class="testimonials-heading"><div class="eyebrow">Kind words from our customers</div><h2>What our customers say</h2><p class="intro">A few words from people we’ve had the pleasure of working with.</p></div><div class="testimonial-grid" tabindex="0" aria-label="Swipe or scroll horizontally to read customer testimonials"></div><div class="carousel-controls" aria-label="Testimonial controls"><button class="carousel-arrow" type="button" aria-label="Previous testimonials">‹</button><button class="carousel-arrow" type="button" aria-label="Next testimonials">›</button></div><p class="swipe-hint">Swipe to see more reviews →</p>';
+  section.append(container);
+  if(googleReviews)googleReviews.parentNode.insertBefore(section,googleReviews);
+  else if(contact)contact.parentNode.insertBefore(section,contact);
+  else document.querySelector('footer')?.before(section);
+
+  const grid=container.querySelector('.testimonial-grid');
+  const controls=container.querySelectorAll('.carousel-arrow');
+  const hint=container.querySelector('.swipe-hint');
+  function move(direction){
+    const card=grid.querySelector('.testimonial-card');
+    if(!card)return;
+    const gap=parseFloat(getComputedStyle(grid).gap)||0;
+    grid.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:'smooth'});
+  }
+  controls[0].addEventListener('click',()=>move(-1));
+  controls[1].addEventListener('click',()=>move(1));
+  grid.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'){event.preventDefault();move(-1)}
+    if(event.key==='ArrowRight'){event.preventDefault();move(1)}
+  });
+
   try{
-    const response=await fetch('https://iml-photo-manager.imldecoratingservices.workers.dev/api/content',{cache:'no-store'});
-    if(!response.ok)throw new Error('Testimonials unavailable');
+    const response=await fetch('https://iml-photo-manager.imldecoratingservices.workers.dev/api/content?refresh='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error('Testimonials service returned '+response.status);
     const data=await response.json();
     const testimonials=Array.isArray(data.testimonials)?data.testimonials:[];
-    if(!testimonials.length)return;
-    const section=document.createElement('section');
-    section.className='iml-testimonials';
-    section.setAttribute('aria-label','Customer testimonials');
-    const container=document.createElement('div');
-    container.className='container';
-    const heading=document.createElement('div');
-    heading.className='testimonials-heading';
-    const eyebrow=document.createElement('div');
-    eyebrow.className='eyebrow';
-    eyebrow.textContent='Kind words from our customers';
-    const title=document.createElement('h2');
-    title.textContent='What our customers say';
-    const intro=document.createElement('p');
-    intro.className='intro';
-    intro.textContent='A few words from people we’ve had the pleasure of working with.';
-    heading.append(eyebrow,title,intro);
-    const grid=document.createElement('div');
-    grid.className='testimonial-grid';
-    grid.setAttribute('tabindex','0');
-    grid.setAttribute('aria-label','Swipe or scroll horizontally to read more customer testimonials');
+    if(!testimonials.length){
+      grid.innerHTML='<p class="testimonial-text">Customer feedback will appear here soon.</p>';
+      controls.forEach(button=>button.hidden=true);
+      hint.hidden=true;
+      return;
+    }
     testimonials.slice(0,20).forEach(item=>{
-      const card=document.createElement('article');
-      card.className='testimonial-card';
-      const stars=document.createElement('div');
-      stars.className='testimonial-stars';
+      const card=document.createElement('article');card.className='testimonial-card';
+      const stars=document.createElement('div');stars.className='testimonial-stars';
       const rating=Math.max(1,Math.min(5,Number(item.rating)||5));
       stars.textContent='★'.repeat(rating)+'☆'.repeat(5-rating);
       stars.setAttribute('aria-label',rating+' out of 5 stars');
-      const quote=document.createElement('p');
-      quote.className='testimonial-text';
-      quote.textContent=item.text||'';
-      const name=document.createElement('div');
-      name.className='testimonial-name';
-      name.textContent=item.name||'Customer';
-      const label=document.createElement('span');
-      label.className='testimonial-label';
-      label.textContent='Customer feedback';
-      card.append(stars,quote,name,label);
-      grid.append(card);
+      const quote=document.createElement('p');quote.className='testimonial-text';quote.textContent=item.text||'';
+      const name=document.createElement('div');name.className='testimonial-name';name.textContent=item.name||'Customer';
+      const label=document.createElement('span');label.className='testimonial-label';label.textContent='Customer feedback';
+      card.append(stars,quote,name,label);grid.append(card);
     });
-    container.append(heading,grid);
-    if(testimonials.length>1){
-      const hint=document.createElement('p');
-      hint.className='swipe-hint';
-      hint.textContent='Swipe to see more reviews  →';
-      container.append(hint);
-    }
-    section.append(container);
-    const googleReviews=document.querySelector('.iml-reviews');
-    const contact=document.querySelector('#contact');
-    if(googleReviews)googleReviews.parentNode.insertBefore(section,googleReviews);
-    else if(contact)contact.parentNode.insertBefore(section,contact);
-    else document.querySelector('footer')?.before(section);
-  }catch(error){console.warn('IML testimonials could not be loaded:',error)}
+    if(testimonials.length<2){controls.forEach(button=>button.hidden=true);hint.hidden=true;}
+  }catch(error){
+    console.warn('IML testimonials could not be loaded:',error);
+    grid.innerHTML='<p class="testimonial-text">We’re having trouble loading customer feedback just now. Please check back shortly.</p>';
+    controls.forEach(button=>button.hidden=true);
+    hint.hidden=true;
+  }
 })();
-</script>
+</script>>
 
 </body></html>
