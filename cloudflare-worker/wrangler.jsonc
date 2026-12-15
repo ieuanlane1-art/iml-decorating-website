@@ -1,6 +1,6 @@
 {
   "name": "iml-photo-manager",
-  "main": "cloudflare-worker/worker.js",
+  "main": "worker.js",
   "compatibility_date": "2026-12-13",
   "r2_buckets": [
     {
