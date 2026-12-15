@@ -1,0 +1,11 @@
+{
+  "name": "iml-photo-manager",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-13",
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "iml-website-photos"
+    }
+  ]
+}
