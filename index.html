@@ -1335,4 +1335,127 @@ body{background:#fff}
 </script>
 <!-- END IML VIDEO INTRO -->
 
+<!-- IML UNIFIED MOTION SYSTEM — consistent page-wide transitions -->
+<style id="iml-unified-motion-style">
+:root{
+ --iml-motion-ease:cubic-bezier(.22,1,.36,1);
+ --iml-motion-fast:220ms;
+ --iml-motion-medium:650ms;
+ --iml-motion-slow:850ms;
+}
+html{scroll-behavior:smooth}
+body{--iml-motion-distance:24px}
+.iml-unified-reveal{
+ opacity:0!important;
+ transform:translate3d(0,var(--iml-motion-distance),0) scale(.992)!important;
+ filter:blur(2px)!important;
+ transition:opacity var(--iml-motion-medium) var(--iml-motion-ease),
+            transform var(--iml-motion-slow) var(--iml-motion-ease),
+            filter var(--iml-motion-medium) var(--iml-motion-ease)!important;
+ transition-delay:var(--iml-unified-delay,0ms)!important;
+ will-change:opacity,transform,filter;
+}
+.iml-unified-reveal.iml-unified-in{
+ opacity:1!important;
+ transform:translate3d(0,0,0) scale(1)!important;
+ filter:blur(0)!important;
+}
+.hero .iml-unified-reveal{--iml-motion-distance:16px}
+.iml-unified-reveal img{
+ transition:transform 1.1s var(--iml-motion-ease),filter 850ms ease!important;
+}
+.iml-unified-reveal.iml-unified-in img{transform:scale(1)!important}
+.service-card,.project,.project-slide,.testimonial-card,.proof-item,.contact-social-link,.btn,
+.nav-links a,.footer-links a,.menu-toggle{
+ transition-property:transform,box-shadow,border-color,background-color,color,opacity;
+ transition-duration:var(--iml-motion-fast);
+ transition-timing-function:var(--iml-motion-ease);
+}
+.service-card:hover,.project:hover,.project-slide:hover,.testimonial-card:hover{
+ transform:translateY(-4px);
+}
+.btn:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:2px solid var(--gold);outline-offset:4px
+}
+@media(max-width:700px){
+ body{--iml-motion-distance:16px}
+ .iml-unified-reveal{filter:none!important}
+ .service-card:hover,.project:hover,.project-slide:hover,.testimonial-card:hover,.btn:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .iml-unified-reveal,.iml-unified-reveal.iml-unified-in,
+ .iml-unified-reveal img,.service-card,.project,.project-slide,.testimonial-card,
+ .proof-item,.contact-social-link,.btn,.nav-links a,.footer-links a,.menu-toggle{
+  opacity:1!important;transform:none!important;filter:none!important;
+  transition:none!important;animation:none!important;will-change:auto!important
+ }
+}
+</style>
+<script id="iml-unified-motion-script">
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const selectors=[
+  '.topline','.site-header','.hero-content','.proof-item',
+  '.services .section-head','.service-card',
+  '.about .section-head','.about-content','.about-art',
+  '.projects .section-head','.project-slider','.project-grid > *','.project-slide','.projects .project',
+  '.process .section-head','.steps .step','.process > .container > .btn',
+  '.testimonials .section-head','.testimonial-grid > *','.testimonial-card',
+  '.iml-reviews','.iml-testimonials',
+  '.contact-info','.contact-social-link','.form-card',
+  'footer .footer-top','footer .footer-bottom'
+ ];
+ const observed=new WeakSet();
+ let observer=null;
+ if(!reduce&&'IntersectionObserver'in window){
+  observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add('iml-unified-in');
+     observer.unobserve(entry.target);
+    }
+   });
+  },{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+ }
+ function prepare(root){
+  selectors.forEach(selector=>{
+   const nodes=[];
+   if(root.nodeType===1&&root.matches&&root.matches(selector))nodes.push(root);
+   if(root.querySelectorAll)nodes.push(...root.querySelectorAll(selector));
+   nodes.forEach((el)=>{
+    if(observed.has(el))return;
+    observed.add(el);
+    // Clear legacy animation states so only this shared motion system controls reveals.
+    el.classList.remove('iml-reveal','iml-visible','iml-depth-item','iml-depth-pending',
+      'iml-depth-entered','iml-depth-float','iml-cinema-child','iml-cinema-in',
+      'iml-ultimate-item','iml-ultimate-in','iml-ultimate-settle');
+    el.style.removeProperty('--iml-reveal-delay');
+    el.style.removeProperty('--iml-depth-order');
+    if(reduce){el.classList.add('iml-unified-in');return}
+    el.classList.add('iml-unified-reveal');
+    if(observer)observer.observe(el);else el.classList.add('iml-unified-in');
+   });
+  });
+ }
+ prepare(document);
+ // Gallery and testimonial content may be injected after initial page load.
+ if('MutationObserver'in window){
+  const mutationObserver=new MutationObserver(records=>{
+   records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType===1)prepare(node);
+   }));
+  });
+  mutationObserver.observe(document.body,{childList:true,subtree:true});
+ }
+ // Remove the old slow, two-second process choreography; steps now share the same cadence.
+ const process=document.querySelector('.steps');
+ if(process)process.classList.remove('iml-process-sequence');
+ document.querySelectorAll('.steps .step').forEach(step=>step.classList.remove('iml-step-revealed'));
+})();
+</script>
+<!-- END IML UNIFIED MOTION SYSTEM -->
+
+
 </body></html>
