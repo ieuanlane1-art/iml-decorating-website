@@ -217,12 +217,12 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       // These are the project title covers (logo + project title), not the later
       // branded detail tiles that carry a small service icon.
       const projectCoverSpecs=[
-        {match:name=>/cover\\s*\\(?\\s*9\\s*\\)?(?:\\.|$)/i.test(name),alt:'Attic bedroom transformation'},
-        {match:name=>/cover\\s*\\(?\\s*10\\s*\\)?(?:\\.|$)/i.test(name),alt:'Salon transformation'},
+        {match:name=>/cover\s*\(?\s*9\s*\)?(?:\.|$)/i.test(name),alt:'Attic bedroom transformation'},
+        {match:name=>/cover\s*\(?\s*10\s*\)?(?:\.|$)/i.test(name),alt:'Salon transformation'},
         {match:name=>/151356/i.test(name),alt:'Staircase refresh'},
         {match:name=>/151405/i.test(name),alt:'Home transformation'},
         {match:name=>/151412/i.test(name),alt:'Bedroom refresh'},
-        {match:name=>/cover\\s*\\(?\\s*1\\s*\\)?(?:\\.|$)/i.test(name),alt:'Oak doors, finished beautifully'}
+        {match:name=>/cover\s*\(?\s*1\s*\)?(?:\.|$)/i.test(name),alt:'Oak doors, finished beautifully'}
       ];
       const getProjectPhotoName=photo=>String(typeof photo==='string'?photo:(photo.filename||photo.name||photo.key||photo.url||photo.src||photo.imageUrl||''));
       const getProjectPhotoUrl=photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl||'');
