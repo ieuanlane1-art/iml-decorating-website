@@ -215,9 +215,10 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       });
       // Recent Projects uses the original, unbranded project photographs.
       // Exclude the Instagram artwork cards that have logos, icons and baked-in copy.
-      const cleanProjectPhotos=photos.filter(photo=>{
-        const name=String(getPhotoName(photo)).toLowerCase();
-        return !/(iml-instagram-overlays|instagram[-_ ]?overlay|branded[-_ ]?(art|image|graphic))/.test(name);
+      const cleanProjectPhotos=photos.slice().sort((a,b)=>{
+        const aTime=a.uploaded?new Date(a.uploaded).getTime():Number.MAX_SAFE_INTEGER;
+        const bTime=b.uploaded?new Date(b.uploaded).getTime():Number.MAX_SAFE_INTEGER;
+        return aTime-bTime;
       }).map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean).slice(0,6);
       const projectTrack=document.querySelector('.project-slider-track');
       if(projectTrack){
