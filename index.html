@@ -609,4 +609,59 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 
+
+<style>
+/* IML site-wide centred layout: consistent alignment with the Gallery section. */
+.hero-content{max-width:820px;margin:0 auto;text-align:center}
+.hero-content .eyebrow{justify-content:center}
+.hero-content h1,.hero-content p{margin-left:auto;margin-right:auto}
+.hero-content p{max-width:650px}
+.hero-actions{justify-content:center}
+.trust-line{justify-content:center}
+.proof-grid{justify-items:center}
+.proof-item{justify-content:center;text-align:center;width:100%}
+.section-head{flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;margin-left:auto;margin-right:auto}
+.section-head>div{width:100%}
+.section-head .eyebrow{justify-content:center}
+.section-head .section-title{margin-left:auto;margin-right:auto}
+.section-head .section-copy{max-width:680px;margin:0 auto}
+.service-card{text-align:center}
+.service-icon{margin-left:auto;margin-right:auto}
+.service-card .text-link{justify-content:center}
+.about-content{text-align:center}
+.about-content>.eyebrow{justify-content:center}
+.about-content .section-title,.about-content>p{margin-left:auto;margin-right:auto}
+.about-content .section-title{max-width:680px}
+.about-content>p{max-width:720px}
+.about-content .check-list{width:fit-content;max-width:100%;margin:25px auto 30px;text-align:left}
+.about-content>.btn{margin-left:auto;margin-right:auto}
+.process>.container{text-align:center}
+.process>.container>.eyebrow{justify-content:center}
+.process .section-title,.process .section-copy{margin-left:auto;margin-right:auto}
+.process .section-copy{max-width:700px}
+.steps{text-align:center}
+.process>.container>.btn{margin-left:auto;margin-right:auto}
+.contact-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:38px}
+.contact-info{width:100%;max-width:760px;text-align:center}
+.contact-info>.eyebrow{justify-content:center}
+.contact-info .section-title,.contact-info>p{margin-left:auto;margin-right:auto}
+.contact-info .section-title{max-width:680px}
+.contact-info>p{max-width:680px}
+.contact-detail{justify-content:center;text-align:left;max-width:390px;margin-left:auto;margin-right:auto}
+.contact-socials{max-width:520px;margin-left:auto;margin-right:auto;text-align:left}
+.form-card{width:100%;max-width:760px;margin-left:auto;margin-right:auto;text-align:left}
+.iml-testimonials .testimonials-heading{text-align:center;margin-left:auto;margin-right:auto}
+footer .footer-top,footer .footer-bottom{justify-content:center;text-align:center}
+footer .footer-brand{justify-content:center}
+@media(max-width:700px){
+ .hero-content{max-width:560px}
+ .hero-content h1{font-size:clamp(2.8rem,11vw,4.2rem)}
+ .proof-grid{grid-template-columns:1fr}
+ .proof-item{border-right:0;border-bottom:1px solid var(--line);padding:17px 10px!important}
+ .proof-item:last-child{border-bottom:0}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+ .contact-detail{max-width:340px}
+}
+</style>
+
 </body></html>
