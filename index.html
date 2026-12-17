@@ -1775,4 +1775,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 .social-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
+
+<style id="iml-preview-ambient-backgrounds">
+/* Preview-only atmospheric treatment: subtle navy/gold light, never competing
+   with the photography or copy. */
+:root{--iml-ambient-gold:rgba(197,163,76,.095);--iml-ambient-blue:rgba(23,62,88,.055)}
+.hero{
+ background:
+  radial-gradient(ellipse at 88% 18%,rgba(197,163,76,.15),transparent 34%),
+  radial-gradient(ellipse at 5% 88%,rgba(23,62,88,.075),transparent 32%),
+  linear-gradient(135deg,#f8f8f5 0%,#f2f4f3 52%,#faf9f5 100%)!important;
+}
+.services,.about,#gallery,.projects,.iml-testimonials,#contact{
+ position:relative;
+ background-image:
+  radial-gradient(ellipse at 2% 8%,var(--iml-ambient-blue),transparent 34%),
+  radial-gradient(ellipse at 96% 92%,var(--iml-ambient-gold),transparent 36%);
+ background-size:140% 140%;
+ animation:iml-ambient-drift 24s ease-in-out infinite alternate;
+}
+.services{background-color:#fff}
+.about{background-color:#f7f8f6}
+#gallery{background-color:#f7f7f5}
+.projects{background-color:#fff}
+.iml-testimonials{background-color:#f5f6f6}
+#contact{background-color:#f8f8f5}
+@keyframes iml-ambient-drift{
+ 0%{background-position:0% 0%,100% 100%}
+ 100%{background-position:100% 65%,0% 25%}
+}
+/* Fine, low-contrast texture adds depth to pale sections on large displays. */
+@media(min-width:900px){
+ .services,.about,#gallery,.projects,.iml-testimonials,#contact{
+  background-blend-mode:normal,normal;
+ }
+ .hero{background-size:140% 140%,140% 140%,100% 100%!important;animation:iml-hero-atmosphere 28s ease-in-out infinite alternate}
+ @keyframes iml-hero-atmosphere{
+  from{background-position:100% 0%,0% 100%,0 0}
+  to{background-position:70% 30%,25% 70%,0 0}
+ }
+}
+/* Keep the extra movement gentle and fully optional. */
+@media(prefers-reduced-motion:reduce){
+ .services,.about,#gallery,.projects,.iml-testimonials,#contact,.hero{animation:none!important}
+}
+</style>
 </body></html>
