@@ -1283,40 +1283,6 @@ body{background:#fff}
 
 
 
-<!-- IML SAFE TYPE REVEAL — preserves natural text layout -->
-<style id="iml-safe-type-reveal">
-.iml-safe-type{clip-path:inset(0 100% 0 0);opacity:.01;transition:clip-path 1.15s steps(28,end),opacity .18s ease;will-change:clip-path}
-.iml-safe-type.iml-safe-type-in{clip-path:inset(0 0 0 0);opacity:1}
-@media(max-width:700px){.iml-safe-type{transition:clip-path 1.05s steps(22,end),opacity .18s ease}}
-@media(prefers-reduced-motion:reduce){.iml-safe-type,.iml-safe-type.iml-safe-type-in{clip-path:none!important;opacity:1!important;transition:none!important}}
-</style>
-<script id="iml-safe-type-reveal-script">
-(function(){
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const selectors=[
-  '.brand-text','.topline-item','.nav-links a','.hero-content .eyebrow','.hero-content h1',
-  '.hero-content>p','.hero-content .btn','.proof-item b','.proof-item span',
-  '.section-head .eyebrow','.section-head .section-title','.section-head .section-copy',
-  '.service-card h3','.service-card p','.service-card .text-link',
-  '.about-content h2','.about-content p','.check-list li',
-  '.project-caption','.step-num','.step h3','.step p',
-  '.testimonial-card','.contact-info h2','.contact-info p','.contact-detail',
-  '.contact-social-link','.form-card h3','.form-card>p','.field label',
-  '.footer-brand b','.footer-brand span','.footer-links a','.footer-bottom'
- ];
- const seen=new Set();
- selectors.forEach(selector=>document.querySelectorAll(selector).forEach(el=>{
-  if(seen.has(el)||el.closest('.steps .step'))return;
-  if(el.matches('a,button')&&el.children.length>0)return;
-  seen.add(el);
-  el.classList.add('iml-safe-type');
- }));
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('iml-safe-type-in');observer.unobserve(entry.target)}
- }),{threshold:.08,rootMargin:'0px 0px -2% 0px'});
- seen.forEach(el=>observer.observe(el));
-})();
-</script>
-<!-- END IML SAFE TYPE REVEAL -->
+
 
 </body></html>
