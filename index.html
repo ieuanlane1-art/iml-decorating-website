@@ -1550,19 +1550,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const selectors=[
   // Site-wide structure and section introductions
-  '.topline','.site-header','.hero-content','.proof-item',
+  '.topline','.site-header','.hero-content','.proof-item','.contact-info .contact-detail',
   '.services .section-head','.about .section-head','.projects .section-head',
   '.process .section-head','.testimonials .section-head',
   // Every meaningful text block, including copy and individual list items
   '.hero-content > *','.section-head .eyebrow','.section-head .section-title',
   '.section-head .section-copy','.about-content > *',
   '.service-card > *','.steps .step > *',
-  '.contact-info > *','.contact-detail > *','.contact-social-link > *',
+  '.contact-info > *','.contact-detail','.contact-detail > *','.contact-social-link','.contact-social-link > *',
   '.form-card > *','.field','.footer-top > *','.footer-bottom > *',
   // Cards and imagery: each item reveals independently
-  '.service-card','.about-art',
+  '.service-card','.about-art','.steps .step',
   '.project-slider .project','.project-grid > .project',
-  '.testimonial-grid > *','.testimonial-card',
+  '.testimonial-grid > *','.testimonial-card','.footer-brand','.footer-links a',
   '.iml-reviews','.iml-testimonials',
   // Standalone gallery (loaded asynchronously from the photo manager)
   '#gallery .gallery-heading > *','#gallery .gallery-card',
@@ -1623,6 +1623,53 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 })();
 </script>
 <!-- END IML UNIFIED MOTION SYSTEM -->
+
+<style id="iml-centering-slider-icons-footer-fix">
+@media(max-width:700px){
+ /* Centre the proof-point group as one balanced column on the page. */
+ .proof{width:100%;overflow:hidden}
+ .proof-grid{width:min(100%,480px)!important;margin-left:auto!important;margin-right:auto!important;align-items:center!important}
+ .proof-item,.proof-item:first-child{
+  width:100%!important;display:flex!important;justify-content:center!important;
+  align-items:center!important;padding:18px 22px!important;gap:17px!important;
+  border-right:0!important
+ }
+ .proof-item .proof-icon{margin:0!important;flex:0 0 50px!important;width:50px!important;height:50px!important}
+ .proof-item>div{flex:0 1 285px!important;width:auto!important;min-width:0;text-align:left!important}
+ /* Keep carousel controls and pagination anchored to the actual slider centre. */
+ .projects .project-slider{position:relative!important;width:100%!important;margin:0 auto!important}
+ .projects .project-slider-window{width:100%!important;overflow:hidden!important}
+ .projects .project-slider-arrow{
+  font-size:0!important;line-height:0!important;color:transparent!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0!important
+ }
+ .projects .project-slider-arrow::before{
+  content:""!important;display:block!important;width:8px;height:8px;
+  border-top:2px solid #173e58;border-right:2px solid #173e58
+ }
+ .projects .project-slider-prev::before{transform:rotate(-135deg)!important;margin-left:4px}
+ .projects .project-slider-next::before{transform:rotate(45deg)!important;margin-right:4px}
+ .projects .project-slider-dots{
+  position:absolute!important;left:0!important;right:0!important;
+  bottom:10px!important;width:100%!important;margin:0!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  gap:10px!important;transform:none!important
+ }
+ .projects .project-slider-dots button{margin:0!important;flex:0 0 8px!important}
+ /* Footer wordmark belongs at the lower section's left edge, not centred. */
+ footer .footer-top{align-items:flex-start!important;justify-content:flex-start!important}
+ footer .footer-brand{align-self:flex-start!important;margin:0!important;text-align:left!important}
+ footer .footer-brand img{flex:0 0 57px}
+ footer .footer-brand b,footer .footer-brand span{text-align:left!important}
+ footer .footer-links{align-self:flex-start!important;justify-content:flex-start!important}
+ footer .footer-bottom{align-items:flex-start!important;text-align:left!important}
+}
+.contact-social-link[href*="whatsapp"] .social-icon svg{
+ stroke-width:1.35!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+</style>
+
 
 
 
