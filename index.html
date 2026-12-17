@@ -165,6 +165,19 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       if(!response.ok)throw new Error('Gallery could not be loaded');
       const data=await response.json();
       const photos=Array.isArray(data)?data:(data.photos||[]);
+      // Curated portfolio order: interiors first, followed by specialist finishes,
+      // woodwork, storage and container spraying. Original upload order is retained
+      // for any photos that do not use the numbered IML image filenames.
+      const galleryOrder=[9,30,26,10,20,16,21,31,41,42,5,12,22,32,34,6,2,8,13,11,4,3,7,17,24,19,29,28,14,27,38,37,39,36,15,18,23,44,45,25,33,35,1,43,40];
+      const getPhotoName=photo=>typeof photo==='string'?photo:(photo.key||photo.name||photo.filename||photo.url||photo.src||photo.imageUrl||'');
+      const getOrder=photo=>{
+        const match=String(getPhotoName(photo)).match(/(?:^|\\/)(\\d{1,2})[-_]/);
+        if(!match)return Number.MAX_SAFE_INTEGER;
+        const number=Number(match[1]);
+        const position=galleryOrder.indexOf(number);
+        return position<0?Number.MAX_SAFE_INTEGER:position;
+      };
+      photos.sort((a,b)=>getOrder(a)-getOrder(b));
       allPhotos=photos.map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean);
       grid.innerHTML='';
       if(!allPhotos.length){grid.innerHTML='<p class="gallery-message">New project photographs will appear here soon.</p>';return;}
