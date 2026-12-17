@@ -216,7 +216,7 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       // Use the six exact project-cover images supplied by the owner.
       // These are the project title covers (logo + project title), not the later
       // branded detail tiles that carry a small service icon.
-      const // Homepage slide photos are selected directly in the protected admin dashboard.
+      // Homepage slide photos are selected directly in the protected admin dashboard.
       // The public gallery API returns the six saved storage keys in slide order.
       const slideKeys=Array.isArray(data.homepageSlides)?data.homepageSlides:[];
       const selectedProjectPhotos=Array.from({length:6},(_,index)=>{
