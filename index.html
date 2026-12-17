@@ -90,6 +90,11 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 #gallery .gallery-card{position:relative;display:block;padding:0;overflow:hidden;border:0;border-radius:8px;background:#dfe3e4;aspect-ratio:4/3;cursor:pointer;text-align:left}
 #gallery .gallery-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
 #gallery .gallery-card:hover img{transform:scale(1.045)}
+#gallery .gallery-album{aspect-ratio:4/5;border-radius:9px}
+#gallery .gallery-album img{object-fit:cover}
+#gallery .gallery-album-caption{position:absolute;inset:auto 0 0;padding:42px 14px 14px;background:linear-gradient(transparent,rgba(9,27,40,.88));color:#fff;display:flex;flex-direction:column;gap:4px}
+#gallery .gallery-album-caption strong{font-size:1rem;line-height:1.25}
+#gallery .gallery-album-caption small{font-size:.75rem;color:#e6d4a1}
 #gallery .gallery-card:focus-visible,#gallery .gallery-view-all:focus-visible{outline:3px solid #c5a34c;outline-offset:3px}
 #gallery .gallery-view-all{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;border:0;border-radius:8px;aspect-ratio:4/3;padding:22px;background:#173e58;color:#fff;text-align:center;cursor:pointer}
 #gallery .gallery-view-all img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:transform .4s}
@@ -272,19 +277,27 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       }
       grid.innerHTML='';
       if(!allPhotos.length){grid.innerHTML='<p class="gallery-message">New project photographs will appear here soon.</p>';return;}
-      const previewCount=Math.min(5,allPhotos.length);
-      for(let i=0;i<previewCount;i++){
-        const card=document.createElement('button');card.type='button';card.className='gallery-card';
-        card.setAttribute('aria-label','Open project photo '+(i+1));
-        const img=document.createElement('img');img.src=allPhotos[i];img.alt='IML Decorating Services project';img.loading='lazy';
-        card.appendChild(img);card.addEventListener('click',()=>openViewer(i));grid.appendChild(card);
-      }
-      const tile=document.createElement('button');tile.type='button';tile.className='gallery-view-all';
-      const tileImage=document.createElement('img');tileImage.src=allPhotos[0];tileImage.alt='';tileImage.loading='lazy';
-      const label=document.createElement('span');label.className='view-label';label.textContent='View full gallery';
-      const sub=document.createElement('span');sub.className='view-sub';sub.textContent='Explore all our project photos';
-      const arrow=document.createElement('span');arrow.className='view-arrow';arrow.textContent='→';
-      tile.append(tileImage,label,sub,arrow);tile.addEventListener('click',()=>openViewer(0));grid.appendChild(tile);
+      const folders=Array.isArray(data.photoFolders)?data.photoFolders:[];
+      const assignments=data.photoAssignments&&typeof data.photoAssignments==='object'?data.photoAssignments:{};
+      const albums=folders.map(folder=>{
+        const items=photos.filter(photo=>{const key=typeof photo==='string'?'':photo.key;return key&&(assignments[key]||{}).projectId===folder.id}).sort((a,b)=>{const aa=assignments[a.key]||{},bb=assignments[b.key]||{};return (Number(aa.number)||9999)-(Number(bb.number)||9999)||new Date(a.uploaded||0)-new Date(b.uploaded||0)});
+        return {title:folder.name,items};
+      }).filter(album=>album.items.length);
+      const unassigned=photos.filter(photo=>typeof photo==='string'||!(assignments[photo.key]&&assignments[photo.key].projectId));
+      if(unassigned.length)albums.push({title:'More projects',items:unassigned});
+      if(!albums.length){albums.push({title:'Project photographs',items:photos})}
+      albums.forEach(album=>{
+        const urls=album.items.map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean);
+        if(!urls.length)return;
+        const card=document.createElement('button');card.type='button';card.className='gallery-card gallery-album';
+        card.setAttribute('aria-label','View '+album.title+' project photographs');
+        const img=document.createElement('img');img.src=urls[0];img.alt=album.title+' project';img.loading='lazy';
+        const caption=document.createElement('span');caption.className='gallery-album-caption';
+        const title=document.createElement('strong');title.textContent=album.title;
+        const count=document.createElement('small');count.textContent=urls.length+' photograph'+(urls.length===1?'':'s');
+        caption.append(title,count);card.append(img,caption);
+        card.addEventListener('click',()=>openViewer(0,urls));grid.appendChild(card);
+      });
     }catch(error){
       grid.innerHTML='<p class="gallery-message">The gallery is temporarily unavailable. Please try again shortly.</p>';
     }
@@ -298,8 +311,8 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 .projects .project-slider{position:relative;padding:0 44px 42px}
 .projects .project-slider-window{overflow:hidden;width:100%;touch-action:pan-y}
 .projects .project-slider-track{display:flex;width:200%;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.projects .project-slide{width:50%;flex:0 0 50%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch;gap:16px}
-.projects .project{position:relative;min-width:0;min-height:0;height:clamp(260px,38vw,390px);aspect-ratio:auto;border-radius:7px;overflow:hidden;background:#f1f2f0}
+.projects .project-slide{box-sizing:border-box;width:50%;flex:0 0 50%;padding:0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch;gap:14px}
+.projects .project{box-sizing:border-box;position:relative;min-width:0;min-height:0;height:clamp(260px,38vw,390px);aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:#f1f2f0;outline:1px solid rgba(20,45,60,.08);cursor:zoom-in}
 .projects .project img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:none}
 .projects .project:after,.projects .project-caption{display:none}
 .projects .project[hidden]{display:none}
@@ -312,8 +325,8 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 .projects .project-slider-dots button.is-active{background:#c5a34c;transform:scale(1.2)}
 @media(max-width:700px){
  .projects .project-slider{padding:0 30px 38px}
- .projects .project-slide{gap:8px}
- .projects .project{height:clamp(220px,48vw,340px);aspect-ratio:auto}
+ .projects .project-slide{gap:10px;padding:0 5px}
+ .projects .project{height:clamp(220px,48vw,340px);aspect-ratio:4/5}
  .projects .project-slider-arrow{width:28px;height:28px;font-size:21px}
 }
 /* IML branded portfolio artwork */
