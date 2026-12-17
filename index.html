@@ -148,7 +148,7 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
   const viewer=document.querySelector('#gallery-lightbox');
   const viewerImage=viewer.querySelector('.lightbox-image');
   const counter=viewer.querySelector('.lightbox-count');
-  let allPhotos=[],activeIndex=0,touchStartX=0;
+  let allPhotos=[],galleryPhotos=[],activeIndex=0,touchStartX=0;
   function showPhoto(index){
     if(!allPhotos.length)return;
     activeIndex=(index+allPhotos.length)%allPhotos.length;
@@ -160,7 +160,7 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
     viewer.querySelector('.lightbox-close').focus();
   }
   function closeViewer(){
-    viewer.classList.remove('is-open');document.body.style.overflow='';
+    viewer.classList.remove('is-open');document.body.style.overflow='';allPhotos=galleryPhotos;
   }
   viewer.querySelector('.lightbox-close').addEventListener('click',closeViewer);
   viewer.querySelector('.lightbox-prev').addEventListener('click',()=>showPhoto(activeIndex-1));
@@ -199,7 +199,7 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
         return position<0?Number.MAX_SAFE_INTEGER:position;
       };
       photos.sort((a,b)=>getOrder(a)-getOrder(b));
-      allPhotos=photos.map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean);
+      allPhotos=photos.map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean);galleryPhotos=allPhotos;
       // Match the number anywhere in the descriptive filename, such as
       // iml-instagram-overlays-16-...; fall back to its curated gallery slot.
       const featuredImageUrl=(number)=>{
@@ -229,8 +229,15 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
         projectTrack.querySelectorAll('.project-slide').forEach((slide,slideIndex)=>{
           slide.querySelectorAll('img').forEach((img,index)=>{
             const selected=selectedProjectPhotos[slideIndex*3+index];
-            if(selected&&selected.url){img.src=selected.url;img.alt=selected.alt;img.closest('.project').hidden=false;}
-            else{img.closest('.project').hidden=true;}
+            if(selected&&selected.url){
+              img.src=selected.url;img.alt=selected.alt;img.closest('.project').hidden=false;
+              img.closest('.project').style.cursor='zoom-in';
+              img.closest('.project').setAttribute('role','button');
+              img.closest('.project').setAttribute('tabindex','0');
+              const openProjectPhoto=()=>openViewer(slideIndex*3+index,selectedProjectPhotos.filter(photo=>photo&&photo.url).map(photo=>photo.url));
+              img.closest('.project').onclick=openProjectPhoto;
+              img.closest('.project').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectPhoto();}};
+            }else{img.closest('.project').hidden=true;}
           });
         });
       }
@@ -290,8 +297,8 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 .projects .project-slider{position:relative;padding:0 44px 42px}
 .projects .project-slider-window{overflow:hidden;width:100%;touch-action:pan-y}
 .projects .project-slider-track{display:flex;width:200%;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.projects .project-slide{width:50%;flex:0 0 50%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.projects .project{position:relative;min-width:0;min-height:0;height:auto;aspect-ratio:4/5;border-radius:7px;overflow:hidden;background:#f1f2f0}
+.projects .project-slide{width:50%;flex:0 0 50%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch;gap:16px}
+.projects .project{position:relative;min-width:0;min-height:0;height:clamp(260px,38vw,390px);aspect-ratio:auto;border-radius:7px;overflow:hidden;background:#f1f2f0}
 .projects .project img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:none}
 .projects .project:after,.projects .project-caption{display:none}
 .projects .project[hidden]{display:none}
@@ -305,7 +312,7 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 @media(max-width:700px){
  .projects .project-slider{padding:0 30px 38px}
  .projects .project-slide{gap:8px}
- .projects .project{aspect-ratio:3/4}
+ .projects .project{height:clamp(220px,48vw,340px);aspect-ratio:auto}
  .projects .project-slider-arrow{width:28px;height:28px;font-size:21px}
 }
 /* IML branded portfolio artwork */
