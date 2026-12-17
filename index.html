@@ -169,9 +169,11 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       // woodwork, storage and container spraying. Original upload order is retained
       // for any photos that do not use the numbered IML image filenames.
       const galleryOrder=[9,30,26,10,20,16,21,31,41,42,5,12,22,32,34,6,2,8,13,11,4,3,7,17,24,19,29,28,14,27,38,37,39,36,15,18,23,44,45,25,33,35,1,43,40];
-      const getPhotoName=photo=>typeof photo==='string'?photo:(photo.key||photo.name||photo.filename||photo.url||photo.src||photo.imageUrl||'');
+      // Prefer the original upload filename over the storage key. Uploaded IML
+      // artwork names contain a descriptive prefix before the two-digit number.
+      const getPhotoName=photo=>typeof photo==='string'?photo:(photo.filename||photo.name||photo.key||photo.url||photo.src||photo.imageUrl||'');
       const getOrder=photo=>{
-        const match=String(getPhotoName(photo)).match(/(?:^|\/)(\d{1,2})[-_]/);
+        const match=String(getPhotoName(photo)).match(/(?:^|[-_\\/])0?(\\d{1,2})[-_]/);
         if(!match)return Number.MAX_SAFE_INTEGER;
         const number=Number(match[1]);
         const position=galleryOrder.indexOf(number);
@@ -179,14 +181,14 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       };
       photos.sort((a,b)=>getOrder(a)-getOrder(b));
       allPhotos=photos.map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean);
-      // Use matching numbered branded artwork in the main homepage panels.
+      // Match the number anywhere in the descriptive filename, such as
+      // iml-instagram-overlays-16-...; fall back to its curated gallery slot.
       const featuredImageUrl=(number)=>{
-        const prefix=String(number).padStart(2,'0');
-        const photo=photos.find(item=>{
-          const name=String(getPhotoName(item));
-          return new RegExp('(?:^|/)'+prefix+'[-_]').test(name);
-        });
-        return photo?(typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl||'')):'';
+        const expression=new RegExp('(?:^|[-_/])0?'+number+'[-_]');
+        const photo=photos.find(item=>expression.test(String(getPhotoName(item))));
+        const fallbackIndex=galleryOrder.indexOf(number);
+        const selected=photo||photos[fallbackIndex]||photos[number-1];
+        return selected?(typeof selected==='string'?selected:(selected.url||selected.src||selected.imageUrl||'')):'';
       };
       document.querySelectorAll('[data-iml-image]').forEach(img=>{
         const url=featuredImageUrl(Number(img.dataset.imlImage));
@@ -222,7 +224,9 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 
 <style>
 /* IML branded portfolio artwork */
-.hero-visual .hero-photo img{object-fit:cover;filter:none}
+.hero-visual .hero-photo{background:#f2f3f1}
+.hero-visual .hero-photo img{object-fit:contain;filter:none}
+@media(max-width:700px){.hero-photo{inset:0 0 18px 18px}.hero-visual{min-height:390px}}
 .about-art.iml-branded-art{min-height:0;height:auto;display:flex;align-items:center;justify-content:center;background:#f3f4f2;overflow:hidden}
 .about-art.iml-branded-art img{height:auto;min-height:0;max-height:560px;object-fit:contain;filter:none;border-radius:3px}
 .projects .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
