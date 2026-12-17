@@ -32,7 +32,8 @@ export default {
       return Response.json({
         photos: result.objects.filter(o => isImageKey(o.key)).map(o => ({
           key: o.key,
-          url: `${url.origin}/photo/${encodeURIComponent(o.key)}`
+          url: `${url.origin}/photo/${encodeURIComponent(o.key)}`,
+          uploaded: o.uploaded
         }))
       }, {
         headers: {
