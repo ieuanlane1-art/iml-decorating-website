@@ -936,4 +936,62 @@ footer:before{content:"";position:absolute;top:0;left:50%;width:min(70vw,800px);
 </script>
 <!-- END IML PREMIUM 3D EXPERIENCE -->
 
+
+<!-- IML MOBILE-FIRST 3D SCROLL EXPERIENCE -->
+<style id="iml-3d-scroll-style">
+.iml-depth-item{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity}
+.iml-depth-item.iml-depth-pending{opacity:0;transform:perspective(1100px) translate3d(0,58px,-90px) rotateX(9deg) scale(.965);filter:blur(5px)}
+.iml-depth-item.iml-depth-entered{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0);transition:transform 1.05s cubic-bezier(.16,1,.3,1),opacity .85s ease,filter .85s ease}
+.iml-depth-item.iml-depth-entered.iml-depth-float{animation:iml-depth-settle 1.15s cubic-bezier(.16,1,.3,1) both}
+@keyframes iml-depth-settle{0%{transform:perspective(1100px) translate3d(0,22px,-55px) rotateX(7deg) scale(.97)}65%{transform:perspective(1100px) translate3d(0,-3px,12px) rotateX(-1deg) scale(1.005)}100%{transform:perspective(1100px) translate3d(0,0,0) rotateX(0) scale(1)}}
+.iml-depth-item.iml-depth-entered .service-icon,.iml-depth-item.iml-depth-entered .step-num{animation:iml-depth-pop .8s .16s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes iml-depth-pop{from{transform:translateZ(-30px) scale(.7);opacity:.2}to{transform:translateZ(28px) scale(1);opacity:1}}
+@media(max-width:700px){
+ .service-card,.project-slide,.step,.testimonial-card,.form-card{transform-style:preserve-3d;box-shadow:0 18px 36px rgba(16,46,67,.10),0 3px 8px rgba(16,46,67,.04);border:1px solid rgba(23,62,88,.09)}
+ .service-card{background:linear-gradient(145deg,#fff 0%,#fff 72%,#f5f6f6 100%)}
+ .project-slide{overflow:hidden}
+ .project-slide img,.project img{transform:scale(1.035);transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter 1.1s ease}
+ .project-slide.iml-depth-entered img,.project.iml-depth-entered img{transform:scale(1.0);filter:saturate(1.08)}
+ .iml-depth-item.iml-depth-pending{transform:perspective(900px) translate3d(0,48px,-65px) rotateX(7deg) scale(.97)}
+ .iml-depth-item.iml-depth-entered{transform:perspective(900px) translate3d(0,0,0) rotateX(0) scale(1)}
+ .hero{overflow:hidden}
+ .hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(2px);z-index:0}
+ .hero:before{width:270px;height:270px;right:-120px;top:-80px;background:radial-gradient(circle,rgba(197,163,76,.2),transparent 70%);animation:iml-orb-drift 9s ease-in-out infinite alternate}
+ .hero:after{width:220px;height:220px;left:-130px;bottom:-100px;background:radial-gradient(circle,rgba(23,62,88,.13),transparent 70%);animation:iml-orb-drift 11s ease-in-out infinite alternate-reverse}
+ .hero-grid{position:relative;z-index:1}
+}
+@keyframes iml-orb-drift{from{transform:translate3d(-8px,0,0) scale(.94)}to{transform:translate3d(14px,18px,0) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){
+ .iml-depth-item,.iml-depth-item.iml-depth-pending,.iml-depth-item.iml-depth-entered{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;animation:none!important}
+ .hero:before,.hero:after{animation:none!important}
+}
+</style>
+<script id="iml-3d-scroll-script">
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const selectors=['.hero-content','.service-card','.about-content','.about-grid > *','.project-slide','.step','.testimonial-grid > *','.form-card'];
+ const items=[...new Set(selectors.flatMap(s=>Array.from(document.querySelectorAll(s))))];
+ items.forEach((el,index)=>{
+  el.classList.add('iml-depth-item');
+  el.style.setProperty('--iml-depth-order',index%4);
+ });
+ if(!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('iml-depth-entered'));return}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    const el=entry.target;
+    el.classList.remove('iml-depth-pending');
+    el.classList.add('iml-depth-entered','iml-depth-float');
+    observer.unobserve(el);
+   }
+  });
+ },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+ items.forEach(el=>{
+  if(el.getBoundingClientRect().top>window.innerHeight*.85)el.classList.add('iml-depth-pending');
+  observer.observe(el);
+ });
+})();
+</script>
+<!-- END IML MOBILE-FIRST 3D SCROLL EXPERIENCE -->
+
 </body></html>
