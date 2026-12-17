@@ -115,6 +115,83 @@ body{overflow-x:hidden}
  padding:0;line-height:1;
 }
 </style>
+
+<style id="iml-final-polish">
+/* Trust points: a consistent icon/text baseline and a cleaner roller mark. */
+.proof-item{display:flex;align-items:center;gap:16px;min-width:0}
+.proof-item>div{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.proof-item b,.proof-item span{line-height:1.35}
+.proof-item .proof-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;padding:0}
+.proof-item .proof-icon svg{position:static!important;display:block;width:23px;height:23px;transform:none!important;overflow:visible}
+@media(max-width:700px){
+ .proof-grid{width:100%}
+ .proof-item,.proof-item:first-child{width:100%;box-sizing:border-box;padding:20px 22px!important;display:flex;align-items:center;gap:18px}
+ .proof-item .proof-icon{width:50px;height:50px;flex:0 0 50px}
+ .proof-item>div{flex:1;text-align:left}
+ .proof-item b{font-size:.98rem}
+ .proof-item span{font-size:.84rem}
+}
+/* Recent work: give every cover its own breathing room on small screens. */
+.projects .project-slider{padding-left:48px;padding-right:48px}
+.projects .project-slide{gap:16px;padding:0 10px}
+.projects .project-slider-arrow{
+ display:flex;align-items:center;justify-content:center;padding:0;
+ font-size:0;line-height:0;width:40px;height:40px;
+ border:1px solid rgba(197,163,76,.65);background:#fff;color:#173e58;
+ box-shadow:0 5px 16px rgba(16,46,67,.10)
+}
+.projects .project-slider-arrow::before{
+ content:"";display:block;width:9px;height:9px;
+ border-top:2px solid currentColor;border-right:2px solid currentColor;
+}
+.projects .project-slider-prev::before{transform:rotate(-135deg);margin-left:4px}
+.projects .project-slider-next::before{transform:rotate(45deg);margin-right:4px}
+@media(max-width:700px){
+ .projects .project-slider{padding:0 34px 42px}
+ .projects .project-slide{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 3px}
+ .projects .project{height:clamp(230px,64vw,300px);aspect-ratio:4/5}
+ .projects .project:nth-child(3){grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
+ .projects .project-slider-arrow{width:30px;height:30px}
+ .projects .project-slider-arrow::before{width:8px;height:8px}
+ .projects .project-slider-prev{left:0}
+ .projects .project-slider-next{right:0}
+}
+/* Gallery viewer arrows: one drawn chevron, never a glyph plus a pseudo-arrow. */
+#gallery-lightbox .lightbox-prev,#gallery-lightbox .lightbox-next{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;font-size:0!important;line-height:0!important;color:transparent!important
+}
+#gallery-lightbox .lightbox-prev::before,#gallery-lightbox .lightbox-next::before{
+ content:""!important;display:block!important;width:10px!important;height:10px!important;
+ flex:0 0 10px!important;border-top:2px solid #f7f4e9!important;
+ border-right:2px solid #f7f4e9!important
+}
+#gallery-lightbox .lightbox-prev::before{transform:rotate(-135deg)!important;margin-left:4px!important}
+#gallery-lightbox .lightbox-next::before{transform:rotate(45deg)!important;margin-right:4px!important}
+/* Footer: align the wordmark with its supporting line and give the close a stronger finish. */
+footer{position:relative;border-top:1px solid rgba(197,163,76,.58);padding-top:46px;
+ background:radial-gradient(ellipse at 8% 0%,rgba(197,163,76,.10),transparent 42%),#102e43}
+.footer-top{align-items:center;gap:36px;padding-bottom:32px}
+.footer-brand{display:flex;align-items:center;gap:17px;text-align:left;flex:0 1 auto;min-width:0}
+.footer-brand>span{text-align:left;display:block;line-height:1.65}
+.footer-brand b{font-size:.88rem;letter-spacing:.14em;text-align:left}
+.footer-brand>span>span{display:block;text-align:left;color:#c5d1d7;font-size:.72rem;letter-spacing:.13em}
+.footer-brand>span:after{content:"PROUDLY SERVING BRIDGEND & SOUTH WALES";display:block;margin-top:7px;color:#c5a34c;font-size:.58rem;font-weight:650;letter-spacing:.12em;line-height:1.5}
+.footer-links{align-items:center}
+.footer-bottom{align-items:center;flex-wrap:wrap;padding-top:22px}
+@media(max-width:700px){
+ footer{padding:34px 0 25px}
+ .footer-top{align-items:flex-start;gap:26px;padding-bottom:26px}
+ .footer-brand{align-items:center;gap:14px;width:100%}
+ .footer-brand img{width:58px;height:58px;flex:0 0 58px}
+ .footer-brand b{font-size:.78rem;letter-spacing:.12em}
+ .footer-brand>span>span{font-size:.62rem;letter-spacing:.10em}
+ .footer-brand>span:after{font-size:.52rem;letter-spacing:.09em}
+ .footer-links{width:100%;gap:14px 22px;font-size:.82rem}
+ .footer-bottom{gap:14px;padding-top:19px;font-size:.7rem}
+ .footer-bottom>a{align-self:flex-start}
+}
+</style>
 </head>
 <body>
 <div class="topline" aria-label="IML Decorating Services — Professional painting and decorating — Quality in every detail"><div class="topline-inner"><div class="topline-track"><div class="topline-group"><span class="topline-item"><strong>IML Decorating Services</strong></span><span class="topline-separator">✦</span><span class="topline-item">Professional painting &amp; decorating</span><span class="topline-separator">✦</span><span class="topline-item">Quality in every detail</span><span class="topline-separator">✦</span><span class="topline-item">Proudly serving Bridgend and South Wales</span><span class="topline-separator">✦</span></div><div class="topline-group" aria-hidden="true"><span class="topline-item"><strong>IML Decorating Services</strong></span><span class="topline-separator">✦</span><span class="topline-item">Professional painting &amp; decorating</span><span class="topline-separator">✦</span><span class="topline-item">Quality in every detail</span><span class="topline-separator">✦</span><span class="topline-item">Proudly serving Bridgend and South Wales</span><span class="topline-separator">✦</span></div></div></div></div>
@@ -122,7 +199,7 @@ body{overflow-x:hidden}
 <main>
 <section class="hero" id="home"><div class="container hero-grid"><div class="hero-content"><span class="eyebrow">IML Decorating Services</span><h1>A better finish.<br>A space that feels <em>new.</em></h1><p>Professional painting and decorating, delivered with care, precision and a commitment to getting every detail right.</p>
 <p class="hero-location">Proudly serving Bridgend and South Wales.</p><div class="hero-actions"><a class="btn btn-primary" href="#contact">Request a free quote <span class="arrow">↗</span></a><a class="btn btn-outline" href="#projects">Explore our work <span class="arrow">→</span></a></div></div></div></section>
-<div class="proof"><div class="container proof-grid"><div class="proof-item"><span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5h11.5a2 2 0 0 1 2 2v1H4z"/><path d="M7 10.5v3.2a2 2 0 0 0 2 2h3.5"/><path d="M12.5 15.7h3.2v4.8"/><path d="M4 5v2.5M17.5 10.5h2v3h-2"/></svg></span><div><b>Attention to detail</b><span>A finish that speaks for itself</span></div></div><div class="proof-item"><span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6.5h5V20"/></svg></span><div><b>Respect for your space</b><span>Tidy, considered workmanship</span></div></div><div class="proof-item"><span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H11l-4.5 3v-3H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><div><b>Clear communication</b><span>From first enquiry to final finish</span></div></div></div></div>
+<div class="proof"><div class="container proof-grid"><div class="proof-item"><span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h12a2 2 0 0 1 2 2v3H6a2 2 0 0 1-2-2v-3Z"/><path d="M18 8.5h2v3a2 2 0 0 1-2 2h-5"/><path d="M13 13.5v6"/></svg></span><div><b>Attention to detail</b><span>A finish that speaks for itself</span></div></div><div class="proof-item"><span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6.5h5V20"/></svg></span><div><b>Respect for your space</b><span>Tidy, considered workmanship</span></div></div><div class="proof-item"><span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H11l-4.5 3v-3H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><div><b>Clear communication</b><span>From first enquiry to final finish</span></div></div></div></div>
 <section class="services" id="services"><div class="container"><div class="section-head"><div><span class="eyebrow">What we do</span><h2 class="section-title">The right finish for<br>every kind of space.</h2></div><p class="section-copy">From a single room refresh to a complete property transformation, every job gets the same thoughtful approach and high standards.</p></div><div class="service-grid"><article class="service-card"><span class="service-num">01 / INTERIORS</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V20"/><path d="M4 12h16M9 4v8m6 0v8M2 20h20"/></svg></div><h3>Interior decorating</h3><p>Bring your rooms together with carefully prepared surfaces, crisp lines and a beautifully even finish.</p><a class="text-link" href="#contact">Discuss your project <span>→</span></a></article><article class="service-card"><span class="service-num">02 / EXTERIORS</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6M3 10h18"/></svg></div><h3>Exterior painting</h3><p>Refresh and protect the outside of your property with a durable, clean and professional finish.</p><a class="text-link" href="#contact">Discuss your project <span>→</span></a></article><article class="service-card"><span class="service-num">03 / SPECIALIST</span><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 15.5 8.5M13 5l3-3 6 6-3 3M3 21l4-1-3-3z"/><path d="m9 10 5 5"/></svg></div><h3>Finishing & transformations</h3><p>Woodwork, feature finishes and bigger visual changes, completed with care from preparation to final coat.</p><a class="text-link" href="#contact">Discuss your project <span>→</span></a></article></div></div></section>
 <section class="about" id="about"><div class="container about-grid"><div class="about-content"><span class="eyebrow">About us</span><h2 class="section-title">Professional work.<br>A personal approach.</h2><p>Decorating is about more than a fresh coat of paint. It is about making your space feel right — and making the whole process straightforward along the way.</p><p>At IML Decorating Services, we believe a quality result starts well before the first coat. Good preparation, careful protection and a tidy working space all matter just as much as the final finish.</p><ul class="check-list"><li><span class="check">✓</span><span>Careful preparation for a smoother, longer-lasting result</span></li><li><span class="check">✓</span><span>Clean lines and close attention to the little details</span></li><li><span class="check">✓</span><span>Clear communication and a considered approach to your home or business</span></li></ul><a class="btn btn-primary" href="#contact">Tell us what you have in mind <span class="arrow">↗</span></a></div></div></section>
 <section class="projects" id="projects"><div class="container"><div class="section-head"><div><span class="eyebrow">Recent projects</span><h2 class="section-title">A look at our recent work.</h2></div><p class="section-copy">A selection of decorating work, from commercial spaces to detailed interior finishes.</p></div><div class="project-slider" aria-label="Recent projects photo slider">
