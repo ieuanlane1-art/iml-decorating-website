@@ -234,7 +234,8 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
               img.closest('.project').style.cursor='zoom-in';
               img.closest('.project').setAttribute('role','button');
               img.closest('.project').setAttribute('tabindex','0');
-              const openProjectPhoto=()=>openViewer(slideIndex*3+index,selectedProjectPhotos.filter(photo=>photo&&photo.url).map(photo=>photo.url));
+              const projectPhotoList=selectedProjectPhotos.filter(photo=>photo&&photo.url).map(photo=>photo.url);
+              const openProjectPhoto=()=>openViewer(projectPhotoList.indexOf(selected.url),projectPhotoList);
               img.closest('.project').onclick=openProjectPhoto;
               img.closest('.project').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectPhoto();}};
             }else{img.closest('.project').hidden=true;}
