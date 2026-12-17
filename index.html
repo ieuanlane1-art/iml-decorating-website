@@ -1291,8 +1291,8 @@ body{background:#fff}
 
 
 
-<!-- IML PAINT INTRO — design-preview only; white reveal -->
-<script id="iml-paint-intro-script-v2">
+<!-- IML PAINT INTRO — full-screen gold splash, white reveal -->
+<script id="iml-paint-intro-script-v3">
 (function(){
   const KEY='iml-paint-intro-seen-v3';
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1300,16 +1300,17 @@ body{background:#fff}
   try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
   if(reduce||seen)return;
 
+  const oldHtmlOverflow=document.documentElement.style.overflow;
+  const oldBodyOverflow=document.body.style.overflow;
   const intro=document.createElement('div');
   intro.setAttribute('aria-hidden','true');
   Object.assign(intro.style,{
     position:'fixed',inset:'0',zIndex:'99999',display:'block',
-    overflow:'hidden',background:'#101d35',
-    opacity:'1',visibility:'visible',pointerEvents:'auto'
+    overflow:'hidden',background:'#101d35',opacity:'1',
+    visibility:'visible',pointerEvents:'auto'
   });
 
   const video=document.createElement('video');
-  video.src='/iml-gold-splash-v2.mp4';
   video.autoplay=true;
   video.muted=true;
   video.playsInline=true;
@@ -1320,7 +1321,7 @@ body{background:#fff}
   Object.assign(video.style,{
     position:'absolute',inset:'0',display:'block',
     width:'100%',height:'100%',
-    objectFit:'cover',objectPosition:'center',
+    objectFit:'cover',objectPosition:'center center',
     background:'#101d35'
   });
   intro.appendChild(video);
@@ -1334,10 +1335,12 @@ body{background:#fff}
   intro.appendChild(whiteReveal);
 
   document.documentElement.style.overflow='hidden';
+  document.body.style.overflow='hidden';
   document.body.appendChild(intro);
 
   let finished=false;
   let safetyTimer;
+  let objectUrl='';
   function finish(){
     if(finished)return;
     finished=true;
@@ -1350,16 +1353,40 @@ body{background:#fff}
       intro.style.opacity='0';
       window.setTimeout(()=>{
         intro.remove();
-        document.documentElement.style.overflow='';
+        document.documentElement.style.overflow=oldHtmlOverflow;
+        document.body.style.overflow=oldBodyOverflow;
+        if(objectUrl)URL.revokeObjectURL(objectUrl);
       },560);
     },440);
   }
 
   video.addEventListener('ended',finish,{once:true});
   video.addEventListener('error',finish,{once:true});
-  safetyTimer=window.setTimeout(finish,6500);
-  const playback=video.play();
-  if(playback&&typeof playback.catch==='function')playback.catch(finish);
+  safetyTimer=window.setTimeout(finish,8500);
+
+  (async function(){
+    try{
+      const paths=[
+        '/iml-gold-splash-v2.part1.txt',
+        '/iml-gold-splash-v2.part2.txt',
+        '/iml-gold-splash-v2.part3.txt'
+      ];
+      const chunks=await Promise.all(paths.map(async path=>{
+        const response=await fetch(path,{cache:'force-cache'});
+        if(!response.ok)throw new Error('Paint animation asset unavailable');
+        return response.text();
+      }));
+      const encoded=chunks.join('');
+      const binary=atob(encoded);
+      const bytes=new Uint8Array(binary.length);
+      for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+      objectUrl=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+      video.src=objectUrl;
+      await video.play();
+    }catch(error){
+      finish();
+    }
+  })();
 })();
 </script>
 <!-- END IML PAINT INTRO -->
