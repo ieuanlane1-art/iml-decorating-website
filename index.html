@@ -1824,4 +1824,100 @@ section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.t
  body,section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.topline,.site-header,.hero{animation:none!important}
 }
 </style>
+
+<style id="iml-preview-mobile-menu-design">
+/* Premium mobile navigation: framed panel, ambient brand lighting and clear hierarchy. */
+@media(max-width:700px){
+ .site-header{isolation:isolate}
+ .nav-links{
+  top:calc(100% - 1px)!important;
+  padding:25px 22px 24px!important;
+  gap:0!important;
+  overflow:hidden;
+  border:1px solid rgba(197,163,76,.25)!important;
+  border-top:1px solid rgba(197,163,76,.38)!important;
+  border-radius:0 0 18px 18px;
+  background:
+   radial-gradient(ellipse at 100% 0%,rgba(197,163,76,.27),transparent 48%),
+   radial-gradient(ellipse at 0% 100%,rgba(23,62,88,.16),transparent 48%),
+   linear-gradient(135deg,rgba(255,255,255,.98),rgba(247,247,242,.98))!important;
+  box-shadow:0 24px 48px rgba(16,46,67,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  counter-reset:iml-menu-item;
+ }
+ .nav-links:before{
+  content:"EXPLORE IML";
+  display:block;
+  color:#b18d39;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.22em;
+  padding:0 2px 15px;
+ }
+ .nav-links a:not(.btn){
+  counter-increment:iml-menu-item;
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:53px;
+  padding:11px 8px 11px 42px!important;
+  border-bottom:1px solid rgba(23,62,88,.10)!important;
+  color:#173e58!important;
+  font-size:1.02rem;
+  font-weight:600;
+  letter-spacing:-.015em;
+  transition:color .2s ease,background .2s ease,padding .2s ease;
+ }
+ .nav-links a:not(.btn):before{
+  content:"0" counter(iml-menu-item);
+  position:absolute;
+  left:7px;
+  color:#b99645;
+  font-size:.68rem;
+  font-weight:750;
+  letter-spacing:.08em;
+ }
+ .nav-links a:not(.btn):after{
+  content:"↗";
+  margin-left:auto;
+  color:rgba(197,163,76,.85);
+  font-size:.9rem;
+  opacity:.8;
+ }
+ .nav-links a:not(.btn):last-of-type{border-bottom:0!important}
+ .nav-links a:not(.btn):hover,
+ .nav-links a:not(.btn):focus-visible{
+  color:#a47f2d!important;
+  background:rgba(197,163,76,.075);
+  padding-left:47px!important;
+ }
+ .nav-links .btn{
+  margin-top:19px!important;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(229,214,169,.7);
+  border-radius:8px;
+  background:linear-gradient(110deg,#173e58,#214f6a)!important;
+  box-shadow:0 9px 20px rgba(16,46,67,.17),inset 0 1px 0 rgba(255,255,255,.15);
+  color:#fff!important;
+  letter-spacing:.01em;
+ }
+ .menu-toggle{
+  border:1px solid rgba(197,163,76,.42)!important;
+  border-radius:9px!important;
+  background:
+   radial-gradient(circle at 100% 0%,rgba(197,163,76,.22),transparent 68%),
+   rgba(255,255,255,.92)!important;
+  box-shadow:0 4px 12px rgba(16,46,67,.07);
+  min-width:46px;
+  min-height:46px;
+ }
+ .menu-toggle:focus-visible{outline:2px solid #c5a34c;outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav-links a:not(.btn){transition:none!important}
+}
+</style>
+
 </body></html>
