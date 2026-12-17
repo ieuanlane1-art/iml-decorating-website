@@ -1294,7 +1294,7 @@ body{background:#fff}
 <!-- IML PAINT INTRO — design-preview only; white reveal -->
 <script id="iml-paint-intro-script-v2">
 (function(){
-  const KEY='iml-paint-intro-seen-v2';
+  const KEY='iml-paint-intro-seen-v3';
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seen=false;
   try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
@@ -1303,13 +1303,13 @@ body{background:#fff}
   const intro=document.createElement('div');
   intro.setAttribute('aria-hidden','true');
   Object.assign(intro.style,{
-    position:'fixed',inset:'0',zIndex:'99999',display:'grid',
-    placeItems:'center',overflow:'hidden',background:'#fff',
+    position:'fixed',inset:'0',zIndex:'99999',display:'block',
+    overflow:'hidden',background:'#101d35',
     opacity:'1',visibility:'visible',pointerEvents:'auto'
   });
 
   const video=document.createElement('video');
-  video.src='/paint-reveal-brand-preview-60fps.mp4';
+  video.src='/iml-gold-splash-v2.mp4';
   video.autoplay=true;
   video.muted=true;
   video.playsInline=true;
@@ -1318,10 +1318,10 @@ body{background:#fff}
   video.setAttribute('playsinline','');
   video.setAttribute('webkit-playsinline','');
   Object.assign(video.style,{
-    display:'block',width:'100vw',height:'100svh',
-    maxWidth:'100vw',maxHeight:'100svh',
-    objectFit:'contain',objectPosition:'center',
-    background:'#fff'
+    position:'absolute',inset:'0',display:'block',
+    width:'100%',height:'100%',
+    objectFit:'cover',objectPosition:'center',
+    background:'#101d35'
   });
   intro.appendChild(video);
 
