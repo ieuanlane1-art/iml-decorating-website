@@ -1301,7 +1301,7 @@ body{background:#fff}
  const style=document.createElement('style');
  style.textContent=`
  #iml-paint-intro{position:fixed;inset:0;z-index:999999;background:#101d35;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:1;transition:opacity .65s ease}
- #iml-paint-intro img{display:block;width:100dvh;height:100vw;max-width:none;max-height:none;object-fit:cover;image-rendering:auto;transform:rotate(90deg);flex:none}
+ #iml-paint-intro img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center;image-rendering:auto;transform:none}
  @supports not (height:100dvh){#iml-paint-intro img{width:100vh}}
  #iml-paint-intro.is-leaving{opacity:0;pointer-events:none}
  @media(prefers-reduced-motion:reduce){#iml-paint-intro{display:none!important}}
