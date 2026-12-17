@@ -213,20 +213,30 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
         const url=featuredImageUrl(Number(img.dataset.imlImage));
         if(url)img.src=url;
       });
-      // Recent Projects uses the original, unbranded project photographs.
-      // Exclude the Instagram artwork cards that have logos, icons and baked-in copy.
-      const cleanProjectPhotos=photos.slice().sort((a,b)=>{
-        const aTime=a.uploaded?new Date(a.uploaded).getTime():Number.MAX_SAFE_INTEGER;
-        const bTime=b.uploaded?new Date(b.uploaded).getTime():Number.MAX_SAFE_INTEGER;
-        return aTime-bTime;
-      }).map(photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl)).filter(Boolean).slice(0,6);
+      // Use the six exact project-cover images supplied by the owner.
+      // These are the project title covers (logo + project title), not the later
+      // branded detail tiles that carry a small service icon.
+      const projectCoverSpecs=[
+        {match:name=>/cover\\s*\\(?\\s*9\\s*\\)?(?:\\.|$)/i.test(name),alt:'Attic bedroom transformation'},
+        {match:name=>/cover\\s*\\(?\\s*10\\s*\\)?(?:\\.|$)/i.test(name),alt:'Salon transformation'},
+        {match:name=>/151356/i.test(name),alt:'Staircase refresh'},
+        {match:name=>/151405/i.test(name),alt:'Home transformation'},
+        {match:name=>/151412/i.test(name),alt:'Bedroom refresh'},
+        {match:name=>/cover\\s*\\(?\\s*1\\s*\\)?(?:\\.|$)/i.test(name),alt:'Oak doors, finished beautifully'}
+      ];
+      const getProjectPhotoName=photo=>String(typeof photo==='string'?photo:(photo.filename||photo.name||photo.key||photo.url||photo.src||photo.imageUrl||''));
+      const getProjectPhotoUrl=photo=>typeof photo==='string'?photo:(photo.url||photo.src||photo.imageUrl||'');
+      const selectedProjectPhotos=projectCoverSpecs.map(spec=>{
+        const photo=photos.find(item=>spec.match(getProjectPhotoName(item)));
+        return photo?{url:getProjectPhotoUrl(photo),alt:spec.alt}:null;
+      });
       const projectTrack=document.querySelector('.project-slider-track');
       if(projectTrack){
         projectTrack.querySelectorAll('.project-slide').forEach((slide,slideIndex)=>{
           slide.querySelectorAll('img').forEach((img,index)=>{
-            const url=cleanProjectPhotos[slideIndex*3+index];
-            if(url){img.src=url;img.alt='IML Decorating Services completed decorating project';}
-            else img.closest('.project').hidden=true;
+            const selected=selectedProjectPhotos[slideIndex*3+index];
+            if(selected&&selected.url){img.src=selected.url;img.alt=selected.alt;img.closest('.project').hidden=false;}
+            else{img.closest('.project').hidden=true;}
           });
         });
       }
