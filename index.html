@@ -1285,4 +1285,56 @@ body{background:#fff}
 
 
 
+
+
+<!-- IML PAINT DROP INTRO — first-screen opening animation, preview only -->
+<style id="iml-paint-drop-intro-style">
+.iml-paint-intro{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;background:#173e58;clip-path:circle(150% at 50% 50%);isolation:isolate}
+.iml-paint-intro.is-playing{animation:iml-paint-curtain 1.25s cubic-bezier(.76,0,.2,1) 1.18s forwards}
+.iml-paint-drop{position:absolute;z-index:2;left:50%;top:-92px;width:43px;height:58px;background:linear-gradient(145deg,#f0dfad 0%,#c5a34c 48%,#98752d 100%);border-radius:58% 42% 58% 42%;transform:translateX(-50%) rotate(45deg);filter:drop-shadow(0 9px 12px rgba(0,0,0,.2));}
+.iml-paint-intro.is-playing .iml-paint-drop{animation:iml-paint-fall 1.05s cubic-bezier(.55,.02,.82,.45) forwards}
+.iml-paint-splash{position:absolute;z-index:3;width:min(74vw,330px);height:min(74vw,330px);left:50%;top:50%;transform:translate(-50%,-50%) scale(.04);opacity:0;overflow:visible}
+.iml-paint-intro.is-playing .iml-paint-splash{animation:iml-paint-splat .95s cubic-bezier(.12,.8,.22,1) .78s forwards}
+.iml-paint-splash path,.iml-paint-splash circle{fill:#c5a34c}
+.iml-paint-splash .iml-splash-highlight{fill:#ead9a5;opacity:.72}
+@keyframes iml-paint-fall{
+ 0%{top:-92px;transform:translateX(-50%) rotate(45deg) scale(.9)}
+ 72%{top:calc(50% - 26px);transform:translateX(-50%) rotate(45deg) scale(1.08,.88)}
+ 84%{top:calc(50% - 16px);transform:translateX(-50%) rotate(45deg) scale(1.22,.65)}
+ 100%{top:calc(50% - 4px);transform:translateX(-50%) rotate(45deg) scale(.12,.2);opacity:0}
+}
+@keyframes iml-paint-splat{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.04) rotate(-16deg)}
+ 18%{opacity:1}
+ 62%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(5deg)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1.42) rotate(0)}
+}
+@keyframes iml-paint-curtain{
+ 0%{clip-path:circle(150% at 50% 50%);opacity:1}
+ 82%{opacity:1}
+ 100%{clip-path:circle(0% at 50% 50%);opacity:0;visibility:hidden}
+}
+@media(max-width:700px){
+ .iml-paint-drop{width:36px;height:49px}
+ .iml-paint-splash{width:min(88vw,300px);height:min(88vw,300px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .iml-paint-intro{display:none!important}
+}
+</style>
+<script id="iml-paint-drop-intro-script">
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(document.querySelector('.iml-paint-intro'))return;
+ const intro=document.createElement('div');
+ intro.className='iml-paint-intro';
+ intro.setAttribute('aria-hidden','true');
+ intro.innerHTML='<div class="iml-paint-drop"></div><svg class="iml-paint-splash" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg"><path d="M160 18 C174 44 188 51 211 38 C218 68 238 75 264 66 C254 94 271 111 302 119 C277 139 280 160 308 180 C275 190 268 211 285 237 C252 231 234 247 232 280 C207 257 185 265 168 305 C151 272 129 264 103 285 C105 253 88 237 55 245 C73 217 62 196 22 184 C51 164 50 143 16 123 C49 113 57 92 43 62 C75 75 95 61 105 30 C128 52 145 46 160 18Z"/><path class="iml-splash-highlight" d="M160 55 C174 80 194 89 218 79 C209 105 226 123 251 132 C227 148 226 170 247 188 C220 193 208 212 213 237 C190 220 169 228 157 257 C144 229 123 219 100 237 C105 211 92 193 67 184 C89 168 88 147 68 130 C94 124 105 104 99 80 C124 91 145 80 160 55Z"/><circle cx="45" cy="86" r="11"/><circle cx="274" cy="87" r="8"/><circle cx="286" cy="220" r="12"/><circle cx="66" cy="249" r="7"/><circle cx="205" cy="22" r="6"/><circle cx="117" cy="294" r="8"/></svg>';
+ document.body.appendChild(intro);
+ requestAnimationFrame(()=>intro.classList.add('is-playing'));
+ window.setTimeout(()=>{intro.remove()},2700);
+})();
+</script>
+<!-- END IML PAINT DROP INTRO -->
+
 </body></html>
