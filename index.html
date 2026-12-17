@@ -782,4 +782,64 @@ footer:before{content:"";position:absolute;top:0;left:50%;width:min(70vw,800px);
 </script>
 <!-- END IML CINEMATIC MOTION EXPERIMENT -->
 
-</body></html>
+
+<!-- IML NEXT LEVEL INTERACTIONS — preview branch only -->
+<style id="iml-next-level">
+:root{--iml-pointer-x:50%;--iml-pointer-y:50%}
+.project,.service-card,.iml-testimonials .testimonial-card{position:relative;isolation:isolate}
+.project:after{pointer-events:none}
+.service-card:before,.iml-testimonials .testimonial-card:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;opacity:0;background:radial-gradient(360px circle at var(--iml-pointer-x) var(--iml-pointer-y),rgba(197,163,76,.13),transparent 62%);transition:opacity .35s}
+.service-card:hover:before,.iml-testimonials .testimonial-card:hover:before{opacity:1}
+.project .project-caption{transition:transform .55s var(--iml-motion-ease),opacity .4s}
+.project:hover .project-caption{transform:translateY(-7px)}
+.btn,.text-link,.contact-social-link{transition:transform .35s var(--iml-motion-ease),box-shadow .35s,border-color .35s,background .35s}
+.iml-back-top{position:fixed;z-index:90;right:24px;bottom:24px;width:48px;height:48px;border:1px solid rgba(197,163,76,.65);border-radius:50%;display:grid;place-items:center;background:rgba(16,46,67,.94);color:#f4e6bf;font-size:1.35rem;box-shadow:0 10px 30px rgba(16,46,67,.2);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s,transform .35s,visibility .35s,background .3s;cursor:pointer;backdrop-filter:blur(10px)}
+.iml-back-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.iml-back-top:hover{background:#c5a34c;color:#102e43;transform:translateY(-4px)}
+.iml-nav-active{color:var(--gold)!important}
+.iml-nav-active:after{right:0!important}
+@media(max-width:700px){.iml-back-top{right:15px;bottom:15px;width:43px;height:43px}}
+@media(prefers-reduced-motion:reduce){.iml-back-top,.project .project-caption,.btn,.text-link,.contact-social-link{transition:none!important}}
+</style>
+<script id="iml-next-level-script">
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const topButton=document.createElement('button');
+ topButton.className='iml-back-top';topButton.type='button';topButton.setAttribute('aria-label','Back to top');topButton.innerHTML='↑';
+ document.body.appendChild(topButton);
+ topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+ const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
+ const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ let busy=false;
+ function refresh(){
+   const y=window.scrollY;
+   topButton.classList.toggle('is-visible',y>520);
+   let current=null;
+   sections.forEach(section=>{if(section.getBoundingClientRect().top<innerHeight*.42)current=section.id});
+   navLinks.forEach(link=>link.classList.toggle('iml-nav-active',!!current&&link.getAttribute('href')==='#'+current));
+   busy=false;
+ }
+ window.addEventListener('scroll',()=>{if(!busy){requestAnimationFrame(refresh);busy=true}},{passive:true});
+ refresh();
+ if(reduce)return;
+ const pointerCards=document.querySelectorAll('.service-card,.iml-testimonials .testimonial-card');
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+   pointerCards.forEach(card=>{
+     card.addEventListener('pointermove',event=>{
+       const r=card.getBoundingClientRect();
+       card.style.setProperty('--iml-pointer-x',(event.clientX-r.left)+'px');
+       card.style.setProperty('--iml-pointer-y',(event.clientY-r.top)+'px');
+     });
+   });
+   document.querySelectorAll('.hero-content .btn,.process .btn').forEach(button=>{
+     button.addEventListener('pointermove',event=>{
+       const r=button.getBoundingClientRect(),dx=(event.clientX-r.left-r.width/2)*.09,dy=(event.clientY-r.top-r.height/2)*.12;
+       button.style.transform='translate('+dx+'px,'+dy+'px)';
+     });
+     button.addEventListener('pointerleave',()=>button.style.transform='');
+   });
+ }
+})();
+</script>
+<!-- END IML NEXT LEVEL INTERACTIONS -->
+\n</body></html>
