@@ -8,6 +8,7 @@ on:
       - "assets/**"
       - "images/**"
       - "preview.wrangler.jsonc"
+      - ".assetsignore"
       - ".github/workflows/deploy-iml-preview.yml"
   workflow_dispatch:
 jobs:
