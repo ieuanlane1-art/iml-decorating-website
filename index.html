@@ -160,12 +160,15 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
     viewerImage.src=allPhotos[activeIndex];
     counter.textContent=(activeIndex+1)+' / '+allPhotos.length;
   }
-  function openViewer(index){
+  function openViewer(index,photoList){
+    // When opening a project album, scope the viewer to that album only.
+    // The main gallery list is restored when the viewer closes.
+    if(Array.isArray(photoList)&&photoList.length)allPhotos=photoList;
     showPhoto(index);viewer.classList.add('is-open');document.body.style.overflow='hidden';
     viewer.querySelector('.lightbox-close').focus();
   }
   function closeViewer(){
-    viewer.classList.remove('is-open');document.body.style.overflow='';allPhotos=galleryPhotos;
+    viewer.classList.remove('is-open');document.body.style.overflow='';allPhotos=galleryPhotos;activeIndex=0;
   }
   viewer.querySelector('.lightbox-close').addEventListener('click',closeViewer);
   viewer.querySelector('.lightbox-prev').addEventListener('click',()=>showPhoto(activeIndex-1));
