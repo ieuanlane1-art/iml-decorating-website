@@ -848,63 +848,7 @@ footer:before{content:"";position:absolute;top:0;left:50%;width:min(70vw,800px);
 
 
 
-<!-- IML PAINTED CONTENT REVEAL — independent of earlier scroll animations -->
-<style id="iml-painted-content-style">
-.iml-painted-content{clip-path:inset(0 100% 0 0)!important;opacity:1!important;transform:none!important;transition:clip-path 1.05s cubic-bezier(.2,.78,.2,1)!important;will-change:clip-path}
-.iml-painted-content.is-painted{clip-path:inset(0 0 0 0)!important}
-#iml-paint-stage{z-index:9999!important;pointer-events:none!important}
-#iml-paint-brush{position:fixed!important;width:clamp(125px,16vw,190px)!important;right:auto!important;left:var(--iml-paint-left,0px)!important;top:var(--iml-paint-top,30vh)!important;transform:translate(-10%,-50%) rotate(-8deg)!important;transition:left .92s cubic-bezier(.2,.78,.2,1),top .12s linear!important;filter:drop-shadow(0 8px 10px rgba(16,46,67,.25))}
-#iml-paint-swipe{display:none!important}
-#iml-paint-stage.is-active{opacity:1!important}
-@media(max-width:700px){#iml-paint-brush{width:112px!important}}
-@media(prefers-reduced-motion:reduce){.iml-painted-content{clip-path:none!important;transition:none!important}#iml-paint-stage{display:none!important}}
-</style>
-<script id="iml-painted-content-script">
-(function(){
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const stage=document.getElementById('iml-paint-stage');
- const brush=document.getElementById('iml-paint-brush');
- if(!stage||!brush)return;
- const selectors=[
-  '.hero-content .eyebrow','.hero-content h1','.hero-content>p','.hero-actions','.trust-line','.hero-visual',
-  '.proof-item','.section-head','.service-card','.about-content','.about-art',
-  '.projects .project','.step','.iml-reviews','.iml-testimonials .testimonials-heading',
-  '.iml-testimonials .testimonial-card','.contact-info','.form-card',
-  'footer .footer-brand','footer .footer-links'
- ];
- const nodes=[...new Set(selectors.flatMap(s=>Array.from(document.querySelectorAll(s))))];
- nodes.forEach(el=>el.classList.add('iml-painted-content'));
- let hideTimer;
- function paint(el){
-  if(el.classList.contains('is-painted'))return;
-  const rect=el.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-150,rect.left-20));
-  const top=Math.max(48,Math.min(window.innerHeight-48,rect.top+Math.min(rect.height*.2,60)));
-  stage.style.setProperty('--iml-paint-left',left+'px');
-  stage.style.setProperty('--iml-paint-top',top+'px');
-  stage.classList.add('is-active');
-  brush.style.transform='translate(-10%,-50%) rotate(-8deg)';
-  clearTimeout(hideTimer);
-  hideTimer=setTimeout(()=>stage.classList.remove('is-active'),900);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-painted')));
- }
- function paintVisible(){
-  const visible=nodes.filter(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
-  visible.forEach((el,index)=>setTimeout(()=>paint(el),index*190));
- }
- if('IntersectionObserver'in window){
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){paint(entry.target);observer.unobserve(entry.target)}
-   });
-  },{threshold:.06,rootMargin:'0px 0px -25px 0px'});
-  nodes.forEach(el=>observer.observe(el));
- }
- window.addEventListener('load',paintVisible,{once:true});
- setTimeout(paintVisible,80);
-})();
-</script>
-<!-- END IML PAINTED CONTENT REVEAL -->
+
 
 
 
