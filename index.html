@@ -1523,13 +1523,34 @@ body{background:#fff}
  }
  video.addEventListener('ended',finish,{once:true});
  video.addEventListener('error',finish,{once:true});
- const fallback=setTimeout(finish,8000);
- const originalFinish=finish;
- function safeFinish(){clearTimeout(fallback);originalFinish()}
+ let fallback;
+ function safeFinish(){if(fallback)clearTimeout(fallback);finish()}
  video.addEventListener('ended',safeFinish,{once:true});
  video.addEventListener('error',safeFinish,{once:true});
- const play=video.play();
- if(play&&typeof play.catch==='function')play.catch(safeFinish);
+ /* Desktop browsers can reject autoplay even for muted video. Keep the
+    paint reveal visible and offer a clear click-to-play fallback instead
+    of dismissing the intro immediately. */
+ function showPlayPrompt(){
+  if(finished||wrap.querySelector('.iml-intro-play'))return;
+  const prompt=document.createElement('button');
+  prompt.type='button';prompt.className='iml-intro-play';
+  prompt.textContent='Play the reveal';
+  prompt.setAttribute('aria-label','Play the IML paint reveal');
+  prompt.style.cssText='position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 26px;border:1px solid rgba(229,214,169,.9);border-radius:6px;background:linear-gradient(110deg,#173e58,#214f6a);color:#fff;font:600 14px/1.2 Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.28)';
+  prompt.addEventListener('click',()=>{
+   prompt.remove();video.play().then(()=>{fallback=setTimeout(safeFinish,20000)}).catch(()=>showPlayPrompt());
+  });
+  wrap.appendChild(prompt);
+ }
+ function startVideo(){
+  const play=video.play();
+  if(play&&typeof play.then==='function'){
+   play.then(()=>{fallback=setTimeout(safeFinish,20000)}).catch(showPlayPrompt);
+  }else{fallback=setTimeout(safeFinish,20000)}
+ }
+ video.addEventListener('canplay',startVideo,{once:true});
+ video.addEventListener('error',showPlayPrompt,{once:true});
+ if(video.readyState>=2)startVideo();
  window.addEventListener('pagehide',safeFinish,{once:true});
 })();
 </script>
