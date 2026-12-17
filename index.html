@@ -1397,15 +1397,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 (function(){
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const selectors=[
+  // Site-wide structure and section introductions
   '.topline','.site-header','.hero-content','.proof-item',
-  '.services .section-head','.service-card',
-  '.about .section-head','.about-content','.about-art',
-  '.projects .section-head','.project-slider','.project-grid > *','.project-slide','.projects .project',
-  '.process .section-head','.steps .step','.process > .container > .btn',
-  '.testimonials .section-head','.testimonial-grid > *','.testimonial-card',
+  '.services .section-head','.about .section-head','.projects .section-head',
+  '.process .section-head','.testimonials .section-head',
+  // Every meaningful text block, including copy and individual list items
+  '.hero-content > *','.section-head .eyebrow','.section-head .section-title',
+  '.section-head .section-copy','.about-content > *',
+  '.service-card > *','.steps .step > *',
+  '.contact-info > *','.contact-detail > *','.contact-social-link > *',
+  '.form-card > *','.field','.footer-top > *','.footer-bottom > *',
+  // Cards and imagery: each item reveals independently
+  '.service-card','.about-art',
+  '.project-slider .project','.project-grid > .project',
+  '.testimonial-grid > *','.testimonial-card',
   '.iml-reviews','.iml-testimonials',
-  '.contact-info','.contact-social-link','.form-card',
-  'footer .footer-top','footer .footer-bottom'
+  // Standalone gallery (loaded asynchronously from the photo manager)
+  '#gallery .gallery-heading > *','#gallery .gallery-card',
+  '#gallery .gallery-album-caption > *','#gallery .gallery-message',
+  '#gallery .gallery-view-all > *',
+  // Other supporting content and calls to action
+  '.process > .container > .eyebrow',
+  '.process > .container > .section-title',
+  '.process > .container > .section-copy',
+  '.process > .container > .btn'
  ];
  const observed=new WeakSet();
  let observer=null;
@@ -1417,20 +1432,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
      observer.unobserve(entry.target);
     }
    });
-  },{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  },{threshold:.09,rootMargin:'0px 0px -5% 0px'});
  }
  function prepare(root){
+  if(!root||root.nodeType!==1&&root!==document)return;
   selectors.forEach(selector=>{
    const nodes=[];
    if(root.nodeType===1&&root.matches&&root.matches(selector))nodes.push(root);
    if(root.querySelectorAll)nodes.push(...root.querySelectorAll(selector));
-   nodes.forEach((el)=>{
+   nodes.forEach(el=>{
     if(observed.has(el))return;
     observed.add(el);
-    // Clear legacy animation states so only this shared motion system controls reveals.
     el.classList.remove('iml-reveal','iml-visible','iml-depth-item','iml-depth-pending',
-      'iml-depth-entered','iml-depth-float','iml-cinema-child','iml-cinema-in',
-      'iml-ultimate-item','iml-ultimate-in','iml-ultimate-settle');
+     'iml-depth-entered','iml-depth-float','iml-cinema-child','iml-cinema-in',
+     'iml-ultimate-item','iml-ultimate-in','iml-ultimate-settle');
     el.style.removeProperty('--iml-reveal-delay');
     el.style.removeProperty('--iml-depth-order');
     if(reduce){el.classList.add('iml-unified-in');return}
@@ -1440,7 +1455,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   });
  }
  prepare(document);
- // Gallery and testimonial content may be injected after initial page load.
+ // The photo manager and testimonial tools can insert content after initial load.
  if('MutationObserver'in window){
   const mutationObserver=new MutationObserver(records=>{
    records.forEach(record=>record.addedNodes.forEach(node=>{
@@ -1449,7 +1464,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   });
   mutationObserver.observe(document.body,{childList:true,subtree:true});
  }
- // Remove the old slow, two-second process choreography; steps now share the same cadence.
+ // Keep the process steps on the same reveal timing as the rest of the page.
  const process=document.querySelector('.steps');
  if(process)process.classList.remove('iml-process-sequence');
  document.querySelectorAll('.steps .step').forEach(step=>step.classList.remove('iml-step-revealed'));
