@@ -1098,4 +1098,74 @@ footer:before{content:"";position:absolute;top:0;left:50%;width:min(70vw,800px);
 </script>
 <!-- END IML REALISTIC PAINTBRUSH REVEAL -->
 
+
+<!-- IML BRUSH-TRACKED REVEAL — single coordinated animation -->
+<style id="iml-brush-tracked-reveal">
+#iml-paint-stage{position:fixed!important;inset:0!important;z-index:99999!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;overflow:hidden!important;transition:opacity .18s ease,visibility .18s ease!important}
+#iml-paint-stage.is-active{opacity:1!important;visibility:visible!important}
+#iml-paint-swipe{display:none!important}
+#iml-paint-brush{position:absolute!important;left:0!important;right:auto!important;top:0!important;width:clamp(135px,18vw,175px)!important;height:auto!important;transform:none!important;transform-origin:center!important;transition:none!important;animation:none!important;filter:drop-shadow(0 7px 8px rgba(16,46,67,.22))!important}
+.iml-brush-reveal-target{clip-path:inset(0 100% 0 0)!important;opacity:1!important;transform:none!important;transition:clip-path 1.9s cubic-bezier(.2,.7,.2,1)!important;will-change:clip-path!important}
+.iml-brush-reveal-target.iml-brush-revealed{clip-path:inset(0 0 0 0)!important}
+@media(max-width:700px){#iml-paint-brush{width:122px!important}}
+@media(prefers-reduced-motion:reduce){.iml-brush-reveal-target{clip-path:none!important;transition:none!important}#iml-paint-stage{display:none!important}}
+</style>
+<script id="iml-brush-tracked-reveal-script">
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const stage=document.getElementById('iml-paint-stage');
+ const brush=document.getElementById('iml-paint-brush');
+ if(!stage||!brush)return;
+ /* Bristles lead on the right; the navy handle trails behind them. */
+ brush.setAttribute('viewBox','0 0 300 92');
+ brush.innerHTML='<defs>'+
+  '<linearGradient id="iml-bh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#315d78"/><stop offset=".5" stop-color="#173e58"/><stop offset="1" stop-color="#0c293d"/></linearGradient>'+
+  '<linearGradient id="iml-bf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8e9bd"/><stop offset=".5" stop-color="#c5a34c"/><stop offset="1" stop-color="#94712d"/></linearGradient>'+
+  '<linearGradient id="iml-bb" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c8b98f"/><stop offset=".5" stop-color="#f5efdf"/><stop offset="1" stop-color="#d8c99f"/></linearGradient></defs>'+
+  '<path d="M8 36 Q4 32 10 25 L18 15 Q22 10 31 12 L196 31 Q211 33 214 44 L214 51 Q211 62 196 64 L31 82 Q21 84 16 77 L8 67 Q4 61 10 56 L29 46Z" fill="url(#iml-bh)" stroke="#0b293d" stroke-width="2"/>'+
+  '<path d="M187 25 L220 27 L224 66 L188 69 Q181 47 187 25Z" fill="url(#iml-bf)" stroke="#94712d" stroke-width="2"/>'+
+  '<path d="M216 27 Q232 20 247 23 L291 31 Q298 33 298 46 L298 49 Q298 62 291 64 L247 71 Q231 74 216 66Z" fill="url(#iml-bb)" stroke="#a99b79" stroke-width="1.5"/>'+
+  '<path d="M231 26 L232 68 M239 24 L240 70 M247 24 L248 70 M255 25 L256 68 M263 27 L264 66 M271 28 L272 65 M279 29 L280 63" stroke="#fff9e9" stroke-width="2" opacity=".65"/>';
+ const selectors=['.hero-content .eyebrow','.hero-content h1','.hero-content>p','.hero-actions','.trust-line','.hero-visual','.proof-item','.section-head','.service-card','.about-content','.about-art','.projects .project','.step','.iml-reviews','.iml-testimonials .testimonials-heading','.iml-testimonials .testimonial-card','.contact-info','.form-card','footer .footer-brand','footer .footer-links'];
+ const nodes=[...new Set(selectors.flatMap(s=>Array.from(document.querySelectorAll(s))))];
+ nodes.forEach(el=>el.classList.add('iml-brush-reveal-target'));
+ let queue=[],running=false,seen=new WeakSet(),observer;
+ function enqueue(el){
+  if(!el||seen.has(el))return;
+  seen.add(el);queue.push(el);run();
+ }
+ function run(){
+  if(running||!queue.length)return;
+  running=true;
+  const el=queue.shift(),r=el.getBoundingClientRect();
+  const width=brush.getBoundingClientRect().width||140;
+  const start=Math.max(0,r.left-width*.78);
+  const end=Math.min(innerWidth-width*.22,r.right-width*.22);
+  const y=Math.max(50,Math.min(innerHeight-50,r.top+r.height*.5));
+  brush.style.left=start+'px';brush.style.top=(y- brush.getBoundingClientRect().height/2)+'px';
+  stage.classList.add('is-active');
+  const duration=Math.max(1250,Math.min(2200,900+r.width*1.05));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   el.classList.add('iml-brush-revealed');
+   brush.animate([{left:start+'px'},{left:end+'px'}],{duration,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+  }));
+  window.setTimeout(()=>{
+   if(queue.length){running=false;run()}
+   else{running=false;window.setTimeout(()=>stage.classList.remove('is-active'),350)}
+  },duration+80);
+ }
+ function visible(el){const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+ function opening(){nodes.filter(visible).forEach(enqueue)}
+ window.addEventListener('load',opening,{once:true});
+ setTimeout(opening,100);
+ if('IntersectionObserver'in window){
+  observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){enqueue(entry.target);observer.unobserve(entry.target)}
+  }),{threshold:.05,rootMargin:'0px 0px -20px 0px'});
+  nodes.forEach(el=>observer.observe(el));
+ }else nodes.filter(visible).forEach(enqueue);
+})();
+</script>
+<!-- END IML BRUSH-TRACKED REVEAL -->
+
 </body></html>
