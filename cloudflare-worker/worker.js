@@ -29,12 +29,24 @@ export default {
     // Public website gallery feed. Only image objects are exposed.
     if (url.pathname === "/api/gallery" && request.method === "GET") {
       const result = await env.PHOTOS.list({ limit: 100 });
+      let homepageSlides = Array(6).fill("");
+      try {
+        const dataObject = await env.PHOTOS.get(dataKey);
+        if (dataObject) {
+          const saved = await dataObject.json();
+          if (Array.isArray(saved.homepageSlides)) homepageSlides = Array.from({length:6}, (_,i) => String(saved.homepageSlides[i] || ""));
+        }
+      } catch {}
+      const photoObjects = result.objects.filter(o => isImageKey(o.key));
+      const validKeys = new Set(photoObjects.map(o => o.key));
+      homepageSlides = homepageSlides.map(key => validKeys.has(key) ? key : "");
       return Response.json({
-        photos: result.objects.filter(o => isImageKey(o.key)).map(o => ({
+        photos: photoObjects.map(o => ({
           key: o.key,
           url: `${url.origin}/photo/${encodeURIComponent(o.key)}`,
           uploaded: o.uploaded
-        }))
+        })),
+        homepageSlides
       }, {
         headers: {
           "Access-Control-Allow-Origin": "*",
@@ -55,6 +67,7 @@ export default {
         const data = await object.json();
         return Response.json({
           projects: Array.isArray(data.projects) ? data.projects : [],
+          homepageSlides: Array.isArray(data.homepageSlides) ? data.homepageSlides.slice(0, 6) : [],
           testimonials: Array.isArray(data.testimonials) ? data.testimonials.filter(t => t.approved === true) : []
         }, {
           headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" }
@@ -185,11 +198,14 @@ export default {
 
       if (url.pathname === "/admin/api/data" && request.method === "GET") {
         const object = await env.PHOTOS.get(dataKey);
-        if (!object) return json({ projects: [], testimonials: [], enquiries: [], income: [], expenses: [] });
+        if (!object) return json({ projects: [], photoFolders: [], photoAssignments: {}, homepageSlides: Array(6).fill(""), testimonials: [], enquiries: [], income: [], expenses: [] });
         try {
           const data = await object.json();
           return json({
             projects: Array.isArray(data.projects) ? data.projects : [],
+            photoFolders: Array.isArray(data.photoFolders) ? data.photoFolders : [],
+            photoAssignments: data.photoAssignments && typeof data.photoAssignments === "object" ? data.photoAssignments : {},
+            homepageSlides: Array.isArray(data.homepageSlides) ? data.homepageSlides.slice(0, 6) : [],
             testimonials: Array.isArray(data.testimonials) ? data.testimonials : [],
             enquiries: Array.isArray(data.enquiries) ? data.enquiries : [],
             income: Array.isArray(data.income) ? data.income : [],
@@ -205,6 +221,9 @@ export default {
         try { data = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
         const safe = {
           projects: Array.isArray(data.projects) ? data.projects.slice(0, 100) : [],
+          photoFolders: Array.isArray(data.photoFolders) ? data.photoFolders.slice(0, 200) : [],
+          photoAssignments: data.photoAssignments && typeof data.photoAssignments === "object" ? data.photoAssignments : {},
+          homepageSlides: Array.from({length:6}, (_,i) => String(Array.isArray(data.homepageSlides) ? data.homepageSlides[i] || "" : "")),
           testimonials: Array.isArray(data.testimonials) ? data.testimonials.slice(0, 100) : [],
           enquiries: Array.isArray(data.enquiries) ? data.enquiries.slice(0, 500) : [],
           income: Array.isArray(data.income) ? data.income.slice(0, 1000) : [],
@@ -247,7 +266,9 @@ h2{font-size:18px;margin:0 0 7px;color:var(--navy)}h3{font-size:15px;margin:0 0 
 button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 14px;background:var(--navy);color:#fff;font-weight:650}button.gold{background:var(--gold);color:#17243a}button.light{background:#eef1f5;color:#344256}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.5}
 input,textarea,select{width:100%;padding:12px;border:1px solid #dce1e8;border-radius:9px;background:#fff;color:var(--ink);margin:6px 0 12px}textarea{min-height:88px;resize:vertical}label{font-size:12px;font-weight:700;color:#536174}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.upload{border:2px dashed #d4dbe5;background:#fafbfd;border-radius:12px;padding:16px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo,.item{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;min-width:0}.photo img{width:100%;height:135px;object-fit:cover;display:block;background:#eef1f5}.photo .info,.item .info{padding:10px}.filename{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:8px}.item{padding:12px}.item p{font-size:13px;line-height:1.45;color:#526174}.item strong{color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo,.item{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;min-width:0}.photo img{width:100%;height:135px;object-fit:cover;display:block;background:#eef1f5}.photo .info,.item .info{padding:10px}.filename{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:8px}.item{padding:12px}
+.folder-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.folder-chip{background:#f4f6f9;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;color:var(--ink)}.photo-controls{display:grid;grid-template-columns:1fr 78px;gap:7px;margin-top:9px}.photo-controls select,.photo-controls input{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px}.photo-controls .slide-select{grid-column:1/-1}.photo-label{font-size:10px;color:var(--muted);margin:7px 0 3px}
+.item p{font-size:13px;line-height:1.45;color:#526174}.item strong{color:var(--navy)}
 .empty{padding:25px;text-align:center;color:var(--muted);background:#fafbfd;border-radius:11px}.notice{padding:11px 13px;border-radius:9px;background:#f3f5f8;color:#526174;font-size:13px;margin-top:10px}.notice.error{background:#fff0f0;color:var(--red)}.notice.success{background:#edf8f1;color:var(--green)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row h2{margin:0}
 @media(min-width:700px){main{padding-left:22px;padding-right:22px}.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.photo img{height:175px}}
@@ -268,6 +289,7 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #dce1e8;border-ra
 </section>
 <section class="panel" id="gallery">
 <div class="card"><h2>Upload photographs</h2><p class="muted">Choose photos from your iPhone. JPG, PNG, WEBP, GIF and HEIC supported. Maximum 15MB per photo.</p><div class="upload"><input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" multiple><button class="gold" onclick="uploadPhotos()">Upload selected photos</button></div><div id="uploadMessage"></div></div>
+<div class="card"><h2>Project folders</h2><p class="muted">Create a folder for each job, then assign each gallery photo to a folder and give it a photo number.</p><div class="upload"><input id="folderName" placeholder="e.g. Bathroom renovation"><button class="gold" onclick="addPhotoFolder()">Create folder</button></div><div id="folderList" class="folder-list"></div></div>
 <div class="card"><div class="row"><h2>Your photographs</h2><button class="light" onclick="loadPhotos()">Refresh</button></div><p class="muted" id="photoCount">Loading…</p><div class="grid" id="photoGrid"></div></div>
 </section>
 <section class="panel" id="projects">
@@ -312,7 +334,7 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #dce1e8;border-ra
 <div id="globalMessage"></div>
 </main>
 <script>
-const state={photos:[],projects:[],testimonials:[],enquiries:[],income:[],expenses:[]};
+const state={photos:[],projects:[],photoFolders:[],photoAssignments:{},homepageSlides:Array(6).fill(""),testimonials:[],enquiries:[],income:[],expenses:[]};
 let analyticsRange="month";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -320,8 +342,12 @@ function message(id,text,type="success"){const el=$(id);el.className="notice "+t
 async function api(path,options={}){const response=await fetch(path,{...options,headers:{...(options.headers||{})}});if(response.status===401||response.status===403)throw new Error("Your admin session has expired. Refresh the page and sign in again.");if(!response.ok){let detail="Request failed";try{detail=(await response.json()).error||detail}catch{}throw new Error(detail)}return response.status===204?{}:response.json();}
 function go(tab){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===tab));if(tab==="gallery")loadPhotos();}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
-async function loadPhotos(){try{const d=await api("/admin/api/photos");state.photos=d.photos||[];$("photoCount").textContent=state.photos.length+" photographs stored";$("statPhotos").textContent=state.photos.length;renderPhotos()}catch(e){message("globalMessage",e.message,"error")}}
-function renderPhotos(){const grid=$("photoGrid");grid.innerHTML="";if(!state.photos.length){grid.innerHTML='<div class="empty">No photographs uploaded yet.</div>';return}for(const p of state.photos){const card=document.createElement("div");card.className="photo";const img=document.createElement("img");img.src=p.url;img.alt="IML project photograph";const info=document.createElement("div");info.className="info";const name=document.createElement("div");name.className="filename";name.textContent=p.key;const actions=document.createElement("div");actions.className="actions";const copy=document.createElement("button");copy.className="light";copy.textContent="Copy link";copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+p.url);copy.textContent="Copied"}catch{prompt("Copy image link",location.origin+p.url)}};const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>deletePhoto(p.key);actions.append(copy,del);info.append(name,actions);card.append(img,info);grid.append(card)}}
+async function loadPhotos(){try{const d=await api("/admin/api/photos");state.photos=d.photos||[];$("photoCount").textContent=state.photos.length+" photographs stored";$("statPhotos").textContent=state.photos.length;renderFolders();renderPhotos()}catch(e){message("globalMessage",e.message,"error")}}
+function renderFolders(){const el=$("folderList");if(!el)return;el.innerHTML="";if(!state.photoFolders.length){el.innerHTML='<div class="empty">No project folders yet. Create your first folder above.</div>';return}state.photoFolders.forEach(folder=>{const count=Object.values(state.photoAssignments).filter(a=>a&&a.projectId===folder.id).length;const chip=document.createElement("div");chip.className="folder-chip";chip.textContent=folder.name+" · "+count+" photos";el.append(chip)})}
+async function addPhotoFolder(){const input=$("folderName");const name=input.value.trim();if(!name){alert("Enter a project folder name.");return}if(state.photoFolders.some(f=>f.name.toLowerCase()===name.toLowerCase())){alert("A folder with that name already exists.");return}state.photoFolders.push({id:crypto.randomUUID(),name});input.value="";await saveData();renderFolders();renderPhotos()}
+async function updatePhotoAssignment(key,projectId,number){state.photoAssignments[key]={projectId:projectId||"",number:number?Math.max(1,Math.min(999,Number(number))):""};await saveData();renderFolders()}
+async function setHomepageSlide(key,slot){const index=Number(slot)-1;if(index<0||index>5)return;if(key){state.homepageSlides[index]=key;state.homepageSlides=state.homepageSlides.map((v,i)=>i===index?v:(v===key?"":v))}else state.homepageSlides[index]="";await saveData();renderPhotos()}
+function renderPhotos(){const grid=$("photoGrid");grid.innerHTML="";if(!state.photos.length){grid.innerHTML='<div class="empty">No photographs uploaded yet.</div>';return}for(const p of state.photos){const card=document.createElement("div");card.className="photo";const img=document.createElement("img");img.src=p.url;img.alt="IML project photograph";const info=document.createElement("div");info.className="info";const name=document.createElement("div");name.className="filename";name.textContent=p.key;const assignment=state.photoAssignments[p.key]||{};const controls=document.createElement("div");controls.className="photo-controls";const folder=document.createElement("select");folder.setAttribute("aria-label","Project folder");folder.innerHTML='<option value="">Unassigned folder</option>'+state.photoFolders.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>').join("");folder.value=assignment.projectId||"";const number=document.createElement("input");number.type="number";number.min="1";number.max="999";number.placeholder="Photo #";number.value=assignment.number||"";number.setAttribute("aria-label","Photo number in project");folder.onchange=()=>updatePhotoAssignment(p.key,folder.value,number.value);number.onchange=()=>updatePhotoAssignment(p.key,folder.value,number.value);const slide=document.createElement("select");slide.className="slide-select";slide.setAttribute("aria-label","Homepage slide");slide.innerHTML='<option value="">Not on homepage slider</option>'+Array.from({length:6},(_,i)=>'<option value="'+(i+1)+'">Homepage slide '+(i+1)+'</option>').join("");const assignedSlot=state.homepageSlides.indexOf(p.key);slide.value=assignedSlot>=0?String(assignedSlot+1):"";slide.onchange=()=>setHomepageSlide(p.key,slide.value);const label=document.createElement("div");label.className="photo-label";label.textContent="Project folder and photo number";const slideLabel=document.createElement("div");slideLabel.className="photo-label";slideLabel.textContent="Recent Projects slider position";controls.append(folder,number,slide);info.append(name,label,controls,slideLabel);const actions=document.createElement("div");actions.className="actions";const copy=document.createElement("button");copy.className="light";copy.textContent="Copy link";copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+p.url);copy.textContent="Copied"}catch{prompt("Copy image link",location.origin+p.url)}};const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>deletePhoto(p.key);actions.append(copy,del);info.append(actions);card.append(img,info);grid.append(card)}}
 async function uploadPhotos(){const files=$("files").files;if(!files.length){message("uploadMessage","Choose at least one photograph.","error");return}const form=new FormData();for(const f of files)form.append("photos",f);message("uploadMessage","Uploading photographs…");try{const d=await api("/admin/api/upload",{method:"POST",body:form});$("files").value="";message("uploadMessage",String(d.uploaded.length)+" photograph(s) uploaded"+(d.rejected&&d.rejected.length?"; "+d.rejected.length+" skipped":"")+".");await loadPhotos()}catch(e){message("uploadMessage",e.message,"error")}}
 async function deletePhoto(key){if(!confirm("Permanently delete this photograph?"))return;try{await api("/admin/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key})});await loadPhotos()}catch(e){message("globalMessage",e.message,"error")}}
 
@@ -355,8 +381,8 @@ function renderChart(){const el=$("analyticsChart");if(!el)return;const buckets=
 function renderAnalytics(){if(!$("anIncome"))return;const inc=state.income.filter(x=>inRange(x.date));const exp=state.expenses.filter(x=>inRange(x.date));const totalIncome=inc.reduce((a,x)=>a+(Number(x.amount)||0),0);const totalExpense=exp.reduce((a,x)=>a+(Number(x.amount)||0),0);$("anIncome").textContent=money(totalIncome);$("anExpenses").textContent=money(totalExpense);$("anProfit").textContent=money(totalIncome-totalExpense);$("anJobs").textContent=inc.length;$("anPeriod").textContent="Showing "+({week:"this week",month:"this month",year:"this year",all:"all recorded time"}[analyticsRange])+" · "+inc.length+" income entries · "+exp.length+" expenses";renderChart();renderFinanceList("incomeList",state.income,"Income");renderFinanceList("expenseList",state.expenses,"Expense")}
 
 if($("incomeDate"))$("incomeDate").value=localDateInput();if($("expenseDate"))$("expenseDate").value=localDateInput();
-async function loadData(){try{const d=await api("/admin/api/data");state.projects=d.projects||[];state.testimonials=d.testimonials||[];state.enquiries=d.enquiries||[];state.income=d.income||[];state.expenses=d.expenses||[];renderData()}catch(e){message("globalMessage",e.message,"error")}}
-async function saveData(){try{await api("/admin/api/data",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({projects:state.projects,testimonials:state.testimonials,enquiries:state.enquiries,income:state.income,expenses:state.expenses})});renderData();message("globalMessage","Changes saved successfully.")}catch(e){message("globalMessage",e.message,"error")}}
+async function loadData(){try{const d=await api("/admin/api/data");state.projects=d.projects||[];state.photoFolders=d.photoFolders||[];state.photoAssignments=d.photoAssignments||{};state.homepageSlides=Array.from({length:6},(_,i)=>(d.homepageSlides||[])[i]||"");state.testimonials=d.testimonials||[];state.enquiries=d.enquiries||[];state.income=d.income||[];state.expenses=d.expenses||[];renderData();renderFolders();renderPhotos()}catch(e){message("globalMessage",e.message,"error")}}
+async function saveData(){try{await api("/admin/api/data",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({projects:state.projects,photoFolders:state.photoFolders,photoAssignments:state.photoAssignments,homepageSlides:state.homepageSlides,testimonials:state.testimonials,enquiries:state.enquiries,income:state.income,expenses:state.expenses})});renderData();message("globalMessage","Changes saved successfully.")}catch(e){message("globalMessage",e.message,"error")}}
 function renderData(){$("statProjects").textContent=state.projects.length;$("statReviews").textContent=state.testimonials.length;$("statEnquiries").textContent=state.enquiries.length;renderItems("projectList",state.projects,"project");renderItems("testimonialList",state.testimonials,"testimonial");renderEnquiries();renderAnalytics()}
 function renderEnquiries(){const el=$("enquiryList");el.innerHTML="";if(!state.enquiries.length){el.className="empty";el.textContent="No enquiries yet.";return}el.className="";state.enquiries.forEach(item=>{const card=document.createElement("article");card.className="item";const title=document.createElement("strong");title.textContent=item.name||"Website enquiry";const meta=document.createElement("p");meta.textContent=[item.email,item.phone,item.type,item.location].filter(Boolean).join(" · ");const details=document.createElement("p");details.textContent=item.details||item.message||"";const date=document.createElement("p");date.className="muted";date.textContent=item.receivedAt?new Date(item.receivedAt).toLocaleString():"Date not available";const actions=document.createElement("div");actions.className="actions";const reply=document.createElement("a");reply.href="mailto:"+encodeURIComponent(item.email||"");reply.textContent="Reply by email";reply.className="button-link";reply.style.cssText="display:inline-block;padding:10px 13px;border-radius:9px;background:#eef1f5;color:#344256;text-decoration:none;font-weight:650";actions.append(reply);card.append(title,meta,details,date,actions);el.append(card)})}
 function renderItems(target,items,type){const el=$(target);el.innerHTML="";if(!items.length){el.innerHTML='<div class="empty">Nothing added yet.</div>';return}items.forEach(item=>{const card=document.createElement("div");card.className="item";const title=document.createElement("strong");title.textContent=type==="project"?item.title:item.name;const body=document.createElement("p");body.textContent=type==="project"?item.description:item.text;card.append(title,body);if(type==="testimonial"){const rating=document.createElement("p");rating.textContent="★".repeat(Number(item.rating)||5);card.append(rating)}const actions=document.createElement("div");actions.className="actions";if(type==="testimonial"){const publish=document.createElement("button");publish.className=item.approved?"gold":"light";publish.textContent=item.approved?"Published":"Approve & publish";publish.onclick=()=>{item.approved=!item.approved;saveData()};actions.append(publish)}const edit=document.createElement("button");edit.className="light";edit.textContent="Edit";edit.onclick=()=>type==="project"?editProject(item.id):editTestimonial(item.id);const remove=document.createElement("button");remove.className="danger";remove.textContent="Delete";remove.onclick=()=>removeItem(type,item.id);actions.append(edit,remove);card.append(actions);el.append(card)})}
