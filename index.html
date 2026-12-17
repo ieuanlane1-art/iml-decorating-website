@@ -203,9 +203,11 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       });
       // Six carefully selected opening/hero shots from six distinct project groups.
       // These are the first images in the curated portfolio sequence, not later detail shots.
-      document.querySelectorAll('.projects [data-project-image]').forEach(img=>{
-        const number=Number(img.dataset.projectImage);
-        const url=featuredImageUrl(number);
+      // Use the first six photos in the curated gallery order directly.
+      // This uses the same resolved URLs as the working gallery and avoids
+      // depending on filename metadata being present in the API response.
+      document.querySelectorAll('.projects [data-project-image]').forEach((img,index)=>{
+        const url=allPhotos[index];
         if(url)img.src=url;
       });
       grid.innerHTML='';
@@ -253,7 +255,7 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
 .projects .project:hover img{transform:scale(1.035)}
 @media(max-width:700px){.projects .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .projects .project{aspect-ratio:4/5;min-height:0;background:#f2f3f1}
-.projects .project img{object-fit:contain;filter:none;background:#f2f3f1}
+.projects .project img{object-fit:cover;filter:saturate(.88);background:#f2f3f1}
 .projects .project:after,.projects .project-caption{display:none}
 @media(max-width:700px){
  .hero-visual{min-height:390px;margin-top:24px}
