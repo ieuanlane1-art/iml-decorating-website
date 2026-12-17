@@ -994,4 +994,63 @@ footer:before{content:"";position:absolute;top:0;left:50%;width:min(70vw,800px);
 </script>
 <!-- END IML MOBILE-FIRST 3D SCROLL EXPERIENCE -->
 
+
+<!-- IML SIGNATURE CINEMATIC 3D LAYER — preview only -->
+<style id="iml-cinematic-layer">
+:root{--iml-gold-rgb:197,163,76}
+.hero{isolation:isolate}
+.hero .container{position:relative;z-index:2}
+.hero-content:after{content:"";position:absolute;z-index:-1;inset:-35px -25px -30px;border-radius:28px;pointer-events:none;background:radial-gradient(ellipse at 22% 20%,rgba(255,255,255,.82),rgba(255,255,255,0) 68%);opacity:.8}
+.hero:before{content:"";position:absolute;z-index:0;width:min(72vw,720px);aspect-ratio:1;border:1px solid rgba(var(--iml-gold-rgb),.22);border-radius:50%;right:-18%;top:-45%;box-shadow:0 0 0 34px rgba(var(--iml-gold-rgb),.035),0 0 0 72px rgba(var(--iml-gold-rgb),.025);animation:iml-orbit-breathe 12s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;z-index:0;width:9px;height:9px;border-radius:50%;background:var(--gold);right:16%;top:24%;box-shadow:0 0 18px 7px rgba(var(--iml-gold-rgb),.2);animation:iml-orbit-dot 8s linear infinite}
+@keyframes iml-orbit-breathe{to{transform:translate3d(-25px,34px,0) rotate(12deg) scale(1.08)}}
+@keyframes iml-orbit-dot{0%{transform:translate(0,0)}25%{transform:translate(-70px,45px)}50%{transform:translate(-110px,120px)}75%{transform:translate(-35px,160px)}100%{transform:translate(0,0)}}
+.section-title{background:linear-gradient(105deg,var(--navy) 0%,var(--navy) 42%,#8c7137 50%,var(--navy) 58%,var(--navy) 100%);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:iml-title-sheen 9s ease-in-out infinite}
+@keyframes iml-title-sheen{0%,65%{background-position:100% 0}100%{background-position:-130% 0}}
+.service-card,.project-slide,.step,.testimonial-card,.form-card{position:relative;isolation:isolate;overflow:hidden}
+.service-card:before,.project-slide:before,.step:before,.testimonial-card:before,.form-card:before{content:"";position:absolute;z-index:3;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(125deg,rgba(var(--iml-gold-rgb),.0),rgba(var(--iml-gold-rgb),.65),rgba(255,255,255,.7),rgba(var(--iml-gold-rgb),.0));background-size:250% 250%;opacity:0;transition:opacity .45s ease;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.service-card:after,.project-slide:after,.step:after,.testimonial-card:after,.form-card:after{content:"";position:absolute;z-index:2;inset:-60% auto -60% -70%;width:42%;pointer-events:none;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);opacity:0}
+@media(hover:hover) and (pointer:fine){
+ .service-card:hover:before,.project-slide:hover:before,.step:hover:before,.testimonial-card:hover:before,.form-card:hover:before{opacity:1;animation:iml-border-glint 2.5s linear infinite}
+ .service-card:hover:after,.project-slide:hover:after,.step:hover:after,.testimonial-card:hover:after,.form-card:hover:after{opacity:1;animation:iml-card-sheen 1.1s ease forwards}
+}
+@keyframes iml-border-glint{to{background-position:250% 250%}}
+@keyframes iml-card-sheen{to{left:140%}}
+.project-slide img,.project img{transform-origin:center;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+.project-slide:hover img,.project:hover img{transform:scale(1.085) rotate(-.6deg);filter:contrast(1.04) saturate(1.12)}
+/* Section atmosphere: restrained depth, not a distracting moving wallpaper. */
+.services,.about,.projects,.steps,.testimonials,.contact{position:relative;isolation:isolate}
+.services:before,.about:before,.projects:before,.steps:before,.testimonials:before,.contact:before{content:"";position:absolute;z-index:-1;width:clamp(180px,32vw,420px);aspect-ratio:1;top:8%;right:-18%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--iml-gold-rgb),.085),transparent 68%);animation:iml-atmosphere 16s ease-in-out infinite alternate}
+@keyframes iml-atmosphere{to{transform:translate3d(-40px,55px,0) scale(1.15)}}
+@media(max-width:700px){
+ .hero{padding-top:58px;padding-bottom:64px}
+ .hero:before{width:105vw;right:-48%;top:-20%;box-shadow:0 0 0 22px rgba(var(--iml-gold-rgb),.035),0 0 0 46px rgba(var(--iml-gold-rgb),.025)}
+ .hero:after{right:22%;top:16%}
+ .hero-content:after{inset:-18px -12px -20px}
+ .section-title{background-size:180% 100%;animation-duration:12s}
+ .service-card,.project-slide,.step,.testimonial-card,.form-card{box-shadow:0 18px 42px rgba(16,46,67,.10),0 2px 7px rgba(16,46,67,.035)}
+ .project-slide:active,.service-card:active,.step:active{transform:scale(.985);transition:transform .16s ease}
+ .services:before,.about:before,.projects:before,.steps:before,.testimonials:before,.contact:before{right:-34%;width:70vw;opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:before,.hero:after,.section-title,.services:before,.about:before,.projects:before,.steps:before,.testimonials:before,.contact:before{animation:none!important}
+ .service-card:after,.project-slide:after,.step:after,.testimonial-card:after,.form-card:after{display:none}
+}
+</style>
+<script id="iml-cinematic-layer-script">
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const sections=document.querySelectorAll('.services,.about,.projects,.steps,.testimonials,.contact');
+ if(!('IntersectionObserver'in window))return;
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.style.setProperty('--iml-section-lit','1');
+   observer.unobserve(entry.target);
+  }
+ }),{threshold:.08});
+ sections.forEach(section=>observer.observe(section));
+})();
+</script>
+<!-- END IML SIGNATURE CINEMATIC 3D LAYER -->
+
 </body></html>
