@@ -900,4 +900,49 @@ footer:before{content:"";position:absolute;top:0;left:50%;width:min(70vw,800px);
 })();
 </script>
 <!-- END IML SCROLL PAINTBRUSH -->
-\n</body></html>
+\n
+<!-- IML PAINT-ON REVEAL — preview branch only -->
+<style id="iml-paint-on-reveal">
+.iml-reveal,.iml-reveal.iml-visible{opacity:1!important;transform:none!important;will-change:clip-path;clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.18,.82,.22,1)!important}
+.iml-reveal.iml-visible{clip-path:inset(0 0 0 0)}
+.iml-reveal.iml-paint-edge{clip-path:polygon(0 0,0 0,0 100%,0 100%,0 82%,0 66%,0 48%,0 30%,0 14%)}
+.iml-reveal.iml-paint-edge.iml-visible{clip-path:polygon(0 0,100% 0,100% 12%,99% 28%,100% 44%,99% 61%,100% 78%,99% 91%,100% 100%,0 100%)}
+.hero-content .eyebrow,.hero-content h1,.hero-content>p,.hero-actions,.trust-line{animation:none!important;opacity:1!important;filter:none!important}
+#iml-paint-stage{z-index:120;opacity:0;transition:opacity .25s}
+#iml-paint-stage.is-active{opacity:1}
+#iml-paint-swipe{display:none}
+#iml-paint-brush{width:clamp(120px,16vw,190px);right:auto;left:var(--iml-brush-x,50vw);top:var(--iml-brush-y,30vh);transform:translate3d(-8%,-50%,0) rotate(-8deg);transform-origin:80% 50%;transition:left 1.05s cubic-bezier(.18,.82,.22,1),top .08s linear,transform .2s ease}
+@media(max-width:700px){#iml-paint-brush{width:112px}}
+@media(prefers-reduced-motion:reduce){.iml-reveal,.iml-reveal.iml-visible{clip-path:none!important;transition:none!important}#iml-paint-stage{display:none!important}}
+</style>
+<script id="iml-paint-on-reveal-script">
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const stage=document.getElementById('iml-paint-stage'),brush=document.getElementById('iml-paint-brush');
+ if(!stage||!brush)return;
+ const selectors=['.hero-content .eyebrow','.hero-content h1','.hero-content>p','.hero-actions','.trust-line','.hero-visual','.proof-item','.section-head','.service-card','.about-content','.about-art','.projects .project','.step','.iml-reviews','.iml-testimonials .testimonials-heading','.iml-testimonials .testimonial-card','.contact-info','.form-card','footer .footer-brand','footer .footer-links'];
+ const targets=[...new Set(selectors.flatMap(s=>Array.from(document.querySelectorAll(s))))];
+ targets.forEach((el,i)=>{el.classList.add('iml-reveal','iml-paint-edge');el.style.setProperty('--iml-reveal-delay',(i%3)*100+'ms')});
+ let hideTimer;
+ function reveal(el){
+  if(el.classList.contains('iml-visible'))return;
+  const r=el.getBoundingClientRect();
+  brush.style.left=Math.max(12,Math.min(innerWidth-150,r.left-18))+'px';
+  brush.style.top=Math.max(42,Math.min(innerHeight-42,r.top+Math.min(r.height*.18,65)))+'px';
+  stage.classList.add('is-active');clearTimeout(hideTimer);
+  hideTimer=setTimeout(()=>stage.classList.remove('is-active'),650);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('iml-visible')));
+ }
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  targets.forEach(el=>observer.observe(el));
+ }else targets.forEach(reveal);
+ function paintOpening(){targets.filter(el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}).forEach((el,i)=>setTimeout(()=>reveal(el),i*135))}
+ window.addEventListener('load',paintOpening,{once:true});
+ setTimeout(paintOpening,100);
+})();
+</script>
+<!-- END IML PAINT-ON REVEAL -->
+
+</body></html>
