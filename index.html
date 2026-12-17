@@ -1775,4 +1775,197 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 .social-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
+
+<style id="iml-preview-ambient-backgrounds">
+/* Full-page atmospheric lighting: stronger navy and antique-gold illumination
+   across every section, header and footer without covering page content. */
+:root{--iml-ambient-gold:rgba(197,163,76,.29);--iml-ambient-blue:rgba(23,62,88,.19)}
+body{
+ background-color:#f8f8f5!important;
+ background-image:
+  radial-gradient(ellipse at 8% 12%,rgba(23,62,88,.14),transparent 34%),
+  radial-gradient(ellipse at 92% 28%,rgba(197,163,76,.22),transparent 38%),
+  radial-gradient(ellipse at 18% 72%,rgba(197,163,76,.16),transparent 36%),
+  radial-gradient(ellipse at 88% 92%,rgba(23,62,88,.12),transparent 34%)!important;
+ background-attachment:fixed!important;
+ background-size:150% 150%!important;
+ animation:iml-page-atmosphere 22s ease-in-out infinite alternate;
+}
+.hero{
+ background:
+  radial-gradient(ellipse at 88% 18%,rgba(197,163,76,.38),transparent 42%),
+  radial-gradient(ellipse at 5% 88%,rgba(23,62,88,.22),transparent 40%),
+  radial-gradient(ellipse at 52% 0%,rgba(229,214,169,.27),transparent 44%),
+  linear-gradient(135deg,#f8f8f5 0%,#eef1ef 52%,#faf8f1 100%)!important;
+ background-size:150% 150%,150% 150%,150% 150%,100% 100%!important;
+ animation:iml-hero-atmosphere 18s ease-in-out infinite alternate;
+}
+section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.topline,.site-header{
+ background-image:
+  radial-gradient(ellipse at 2% 8%,rgba(23,62,88,.17),transparent 44%),
+  radial-gradient(ellipse at 96% 92%,rgba(197,163,76,.25),transparent 46%),
+  radial-gradient(ellipse at 58% 5%,rgba(229,214,169,.18),transparent 40%)!important;
+ background-size:165% 165%,165% 165%,150% 150%;
+ animation:iml-ambient-drift 17s ease-in-out infinite alternate;
+}
+@keyframes iml-page-atmosphere{
+ from{background-position:0% 0%,100% 10%,0% 100%,100% 90%}
+ to{background-position:70% 35%,20% 75%,85% 20%,10% 35%}
+}
+@keyframes iml-ambient-drift{
+ 0%{background-position:0% 0%,100% 100%,55% 0%}
+ 100%{background-position:100% 65%,0% 25%,20% 100%}
+}
+@keyframes iml-hero-atmosphere{
+ from{background-position:100% 0%,0% 100%,50% 0%,0 0}
+ to{background-position:70% 35%,25% 70%,75% 60%,0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ body,section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.topline,.site-header,.hero{animation:none!important}
+}
+</style>
+
+<style id="iml-preview-mobile-menu-design">
+/* Premium mobile navigation: framed panel, ambient brand lighting and clear hierarchy. */
+@media(max-width:700px){
+ .site-header{isolation:isolate}
+ .nav-links{
+  top:calc(100% - 1px)!important;
+  padding:25px 22px 24px!important;
+  gap:0!important;
+  overflow:hidden;
+  border:1px solid rgba(197,163,76,.25)!important;
+  border-top:1px solid rgba(197,163,76,.38)!important;
+  border-radius:0 0 18px 18px;
+  background:
+   radial-gradient(ellipse at 100% 0%,rgba(197,163,76,.27),transparent 48%),
+   radial-gradient(ellipse at 0% 100%,rgba(23,62,88,.16),transparent 48%),
+   linear-gradient(135deg,rgba(255,255,255,.98),rgba(247,247,242,.98))!important;
+  box-shadow:0 24px 48px rgba(16,46,67,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  counter-reset:iml-menu-item;
+ }
+ .nav-links:before{
+  content:"EXPLORE IML";
+  display:block;
+  color:#b18d39;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.22em;
+  padding:0 2px 15px;
+ }
+ .nav-links a:not(.btn){
+  counter-increment:iml-menu-item;
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:53px;
+  padding:11px 8px 11px 42px!important;
+  border-bottom:1px solid rgba(23,62,88,.10)!important;
+  color:#173e58!important;
+  font-size:1.02rem;
+  font-weight:600;
+  letter-spacing:-.015em;
+  transition:color .2s ease,background .2s ease,padding .2s ease;
+ }
+ .nav-links a:not(.btn):before{
+  content:"0" counter(iml-menu-item);
+  position:absolute;
+  left:7px;
+  color:#b99645;
+  font-size:.68rem;
+  font-weight:750;
+  letter-spacing:.08em;
+ }
+ .nav-links a:not(.btn):after{
+  content:"↗";
+  margin-left:auto;
+  color:rgba(197,163,76,.85);
+  font-size:.9rem;
+  opacity:.8;
+ }
+ .nav-links a:not(.btn):last-of-type{border-bottom:0!important}
+ .nav-links a:not(.btn):hover,
+ .nav-links a:not(.btn):focus-visible{
+  color:#a47f2d!important;
+  background:rgba(197,163,76,.075);
+  padding-left:47px!important;
+ }
+ .nav-links .btn{
+  margin-top:19px!important;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(229,214,169,.7);
+  border-radius:8px;
+  background:linear-gradient(110deg,#173e58,#214f6a)!important;
+  box-shadow:0 9px 20px rgba(16,46,67,.17),inset 0 1px 0 rgba(255,255,255,.15);
+  color:#fff!important;
+  letter-spacing:.01em;
+ }
+ .menu-toggle{
+  border:1px solid rgba(197,163,76,.42)!important;
+  border-radius:9px!important;
+  background:
+   radial-gradient(circle at 100% 0%,rgba(197,163,76,.22),transparent 68%),
+   rgba(255,255,255,.92)!important;
+  box-shadow:0 4px 12px rgba(16,46,67,.07);
+  min-width:46px;
+  min-height:46px;
+ }
+ .menu-toggle:focus-visible{outline:2px solid #c5a34c;outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav-links a:not(.btn){transition:none!important}
+}
+</style>
+<style id="iml-preview-mobile-menu-icons-fix">
+@media(max-width:700px){
+ .nav-links a:not(.btn){padding-left:42px!important}
+ .nav-links a:not(.btn):before{
+  content:""!important;position:absolute!important;left:5px!important;top:50%!important;
+  transform:translateY(-50%)!important;width:25px!important;height:25px!important;
+  border:1px solid rgba(197,163,76,.42);border-radius:7px;
+  background-color:rgba(255,255,255,.58);background-repeat:no-repeat;
+  background-position:center;background-size:15px 15px;color:transparent!important;font-size:0!important;
+ }
+ .nav-links a:not(.btn):after{content:none!important;display:none!important;position:static!important}
+ .nav-links a[href="#services"]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v4H4zM8 9v11m8-11v11M5 20h14'/%3E%3C/svg%3E")}
+ .nav-links a[href="#about"]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.2'/%3E%3Cpath d='M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2'/%3E%3C/svg%3E")}
+ .nav-links a[href="#projects"]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Ccircle cx='9' cy='9' r='1.5'/%3E%3Cpath d='m20 15-4-4-8 8'/%3E%3C/svg%3E")}
+ .nav-links a[href="#gallery"]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8.5' cy='9' r='1.5'/%3E%3Cpath d='m21 15-5-5L5 20'/%3E%3C/svg%3E")}
+ .nav-links a[href="#process"]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='m8.5 12 2.3 2.3 4.8-5'/%3E%3C/svg%3E")}
+ .nav-links a[href="#reviews"]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'/%3E%3C/svg%3E")}
+ .nav-links a[href="#testimonials"]:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v12H9l-5 3z'/%3E%3Cpath d='M8 9h8M8 13h5'/%3E%3C/svg%3E")}
+ .nav-links a:not(.btn):hover,.nav-links a:not(.btn):focus-visible{padding-left:42px!important}
+ .nav-links a:not(.btn):last-of-type{border-bottom:1px solid rgba(23,62,88,.10)!important}
+ .nav-links .btn{margin-top:19px!important}
+}
+</style>
+<style id="iml-preview-distinct-work-gallery-icons">
+@media(max-width:700px){
+ /* Our work: a neat paintbrush symbol. Gallery: a four-image collection grid. */
+ .nav-links a[href="#projects"]:before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 4 6 6-9.5 9.5-3.5.5.5-3.5L17 7'/%3E%3Cpath d='m12.5 5.5 6 6M4 20h5'/%3E%3C/svg%3E")!important;
+ }
+ .nav-links a[href="#gallery"]:before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.2'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.2'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.2'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.2'/%3E%3C/svg%3E")!important;
+ }
+}
+</style>
+<style id="iml-preview-menu-icon-distinction">
+@media(max-width:700px){
+ /* Our work = decorating tool; Gallery = framed photograph; How it works = help. */
+ .nav-links a[href="#projects"]:before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14.5 5.5 4 4M4 20l4.8-1.1L19 8.7a2.8 2.8 0 0 0-4-4L4.8 14.9 4 20Z'/%3E%3Cpath d='m12.8 7.2 4 4'/%3E%3C/svg%3E")!important;
+ }
+ .nav-links a[href="#gallery"]:before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2'/%3E%3Ccircle cx='9' cy='9.5' r='1.5'/%3E%3Cpath d='m20.5 15-5-5-8 8'/%3E%3C/svg%3E")!important;
+ }
+ .nav-links a[href="#process"]:before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173e58' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.2 1-1.8 1.4-1.8 3'/%3E%3Cpath d='M12 17.2h.01'/%3E%3C/svg%3E")!important;
+ }
+}
+</style>
+
 </body></html>
