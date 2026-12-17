@@ -1291,51 +1291,75 @@ body{background:#fff}
 
 
 
-<!-- IML PAINT INTRO — design-preview only -->
-<style id="iml-paint-intro-v1">
-#iml-paint-intro-v1{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#101d35;opacity:1;visibility:visible;transition:opacity .85s cubic-bezier(.22,.7,.2,1),visibility .85s;overflow:hidden}
-#iml-paint-intro-v1 video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#101d35}
-#iml-paint-intro-v1.iml-paint-intro-leaving{opacity:0;visibility:hidden;pointer-events:none}
-html.iml-paint-intro-active,html.iml-paint-intro-active body{overflow:hidden}
-@media(prefers-reduced-motion:reduce){#iml-paint-intro-v1{display:none!important}}
-</style>
-<script id="iml-paint-intro-script-v1">
+<!-- IML PAINT INTRO — design-preview only; white reveal -->
+<script id="iml-paint-intro-script-v2">
 (function(){
- const KEY='iml-paint-intro-seen-v1';
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let seen=false;
- try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
- if(reduce||seen)return;
- const intro=document.createElement('div');
- intro.id='iml-paint-intro-v1';
- intro.setAttribute('role','presentation');
- intro.setAttribute('aria-hidden','true');
- const video=document.createElement('video');
- video.src='/paint-reveal-brand-preview-60fps.mp4';
- video.autoplay=true;
- video.muted=true;
- video.playsInline=true;
- video.preload='auto';
- video.setAttribute('muted','');
- video.setAttribute('playsinline','');
- video.setAttribute('webkit-playsinline','');
- intro.appendChild(video);
- document.documentElement.classList.add('iml-paint-intro-active');
- document.body.appendChild(intro);
- let finished=false;
- function finish(){
-  if(finished)return;finished=true;
-  try{sessionStorage.setItem(KEY,'1')}catch(e){}
-  intro.classList.add('iml-paint-intro-leaving');
-  document.documentElement.classList.remove('iml-paint-intro-active');
-  window.setTimeout(()=>intro.remove(),1000);
- }
- video.addEventListener('ended',finish,{once:true});
- video.addEventListener('error',finish,{once:true});
- const play=video.play();
- if(play&&typeof play.catch==='function')play.catch(finish);
- // Safety timeout: never leave the site hidden if playback stalls.
- window.setTimeout(finish,5200);
+  const KEY='iml-paint-intro-seen-v2';
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen=false;
+  try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
+  if(reduce||seen)return;
+
+  const intro=document.createElement('div');
+  intro.setAttribute('aria-hidden','true');
+  Object.assign(intro.style,{
+    position:'fixed',inset:'0',zIndex:'99999',display:'grid',
+    placeItems:'center',overflow:'hidden',background:'#fff',
+    opacity:'1',visibility:'visible',pointerEvents:'auto'
+  });
+
+  const video=document.createElement('video');
+  video.src='/paint-reveal-brand-preview-60fps.mp4';
+  video.autoplay=true;
+  video.muted=true;
+  video.playsInline=true;
+  video.preload='auto';
+  video.setAttribute('muted','');
+  video.setAttribute('playsinline','');
+  video.setAttribute('webkit-playsinline','');
+  Object.assign(video.style,{
+    display:'block',width:'100vw',height:'100svh',
+    maxWidth:'100vw',maxHeight:'100svh',
+    objectFit:'contain',objectPosition:'center',
+    background:'#fff'
+  });
+  intro.appendChild(video);
+
+  const whiteReveal=document.createElement('div');
+  Object.assign(whiteReveal.style,{
+    position:'absolute',inset:'0',background:'#fff',
+    opacity:'0',pointerEvents:'none',
+    transition:'opacity 420ms ease'
+  });
+  intro.appendChild(whiteReveal);
+
+  document.documentElement.style.overflow='hidden';
+  document.body.appendChild(intro);
+
+  let finished=false;
+  let safetyTimer;
+  function finish(){
+    if(finished)return;
+    finished=true;
+    clearTimeout(safetyTimer);
+    try{sessionStorage.setItem(KEY,'1')}catch(e){}
+    whiteReveal.style.opacity='1';
+    video.pause();
+    window.setTimeout(()=>{
+      intro.style.transition='opacity 520ms ease';
+      intro.style.opacity='0';
+      window.setTimeout(()=>{
+        intro.remove();
+        document.documentElement.style.overflow='';
+      },560);
+    },440);
+  }
+
+  video.addEventListener('ended',finish,{once:true});
+  video.addEventListener('error',finish,{once:true});
+  safetyTimer=window.setTimeout(finish,6500);
+  const playback=video.play();
+  if(playback&&typeof playback.catch==='function')playback.catch(finish);
 })();
 </script>
 <!-- END IML PAINT INTRO -->
