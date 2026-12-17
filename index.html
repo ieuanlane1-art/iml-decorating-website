@@ -1287,73 +1287,33 @@ body{background:#fff}
 
 
 
-<!-- IML PHOTOREAL LIQUID PAINT INTRO — preview only -->
+<!-- IML REAL PAINT FOOTAGE INTRO — preview only -->
 <style id="iml-paint-drop-intro-style">
-.iml-paint-intro{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,#294e62 0%,#173e58 58%,#0c2638 100%);isolation:isolate;opacity:1}
-.iml-paint-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.iml-paint-intro.is-playing{animation:iml-paint-reveal 1.15s cubic-bezier(.76,0,.2,1) 2.15s forwards}
-@keyframes iml-paint-reveal{0%{clip-path:circle(150% at 50% 50%);opacity:1}70%{opacity:1}100%{clip-path:circle(0% at 50% 50%);opacity:0;visibility:hidden}}
+.iml-paint-intro{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;background:#102e43;isolation:isolate;opacity:1}
+.iml-paint-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:sepia(.42) saturate(1.25) hue-rotate(350deg) brightness(.8) contrast(1.12)}
+.iml-paint-intro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,30,.22),rgba(7,19,30,.08) 48%,rgba(7,19,30,.5));pointer-events:none}
+.iml-paint-intro.is-playing{animation:iml-paint-reveal 1.15s cubic-bezier(.76,0,.2,1) 2.25s forwards}
+@keyframes iml-paint-reveal{0%{clip-path:circle(150% at 50% 50%);opacity:1}72%{opacity:1}100%{clip-path:circle(0% at 50% 50%);opacity:0;visibility:hidden}}
+@media(max-width:700px){.iml-paint-intro video{object-position:52% center}}
 @media(prefers-reduced-motion:reduce){.iml-paint-intro{display:none!important}}
 </style>
 <script id="iml-paint-drop-intro-script">
 (function(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.iml-paint-intro'))return;
  const intro=document.createElement('div');intro.className='iml-paint-intro';intro.setAttribute('aria-hidden','true');
- const canvas=document.createElement('canvas');intro.appendChild(canvas);document.body.appendChild(intro);
- const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});if(!ctx){intro.remove();return}
- let w=0,h=0,dpr=1,raf=0;const start=performance.now(),duration=3300,cx=()=>w*.5,cy=()=>h*.515;
- const drops=[];
- function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
- resize();addEventListener('resize',resize,{passive:true});
- const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- function makeDrops(){drops.length=0;for(let i=0;i<34;i++){const a=rand(-Math.PI,Math.PI),speed=rand(110,390),size=rand(2.2,8.5);drops.push({x:0,y:0,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-rand(35,170),r:size,delay:rand(.015,.23),life:rand(.72,1.25),spin:rand(-5,5),angle:a,elong:rand(1.15,2.6)})}}
- makeDrops();
- function paintFill(x,y,rx,ry,angle,alpha=1){
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;
-  const g=ctx.createRadialGradient(-rx*.28,-ry*.42,Math.max(1,ry*.05),0,0,Math.max(rx,ry)*1.25);
-  g.addColorStop(0,'#fff2c9');g.addColorStop(.13,'#ead69b');g.addColorStop(.34,'#d5b866');g.addColorStop(.62,'#bd9843');g.addColorStop(.84,'#98712d');g.addColorStop(1,'#65491f');
-  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();
-  ctx.globalAlpha=alpha*.58;ctx.strokeStyle='rgba(255,244,207,.92)';ctx.lineWidth=Math.max(1,Math.min(4,ry*.12));ctx.beginPath();ctx.ellipse(-rx*.13,-ry*.2,rx*.67,ry*.53,-.18,Math.PI*1.08,Math.PI*1.78);ctx.stroke();
-  ctx.globalAlpha=alpha*.32;ctx.strokeStyle='rgba(92,61,18,.75)';ctx.lineWidth=Math.max(1,ry*.075);ctx.beginPath();ctx.ellipse(rx*.12,ry*.18,rx*.82,ry*.72,.1,.12,1.9);ctx.stroke();
-  ctx.restore();
- }
- function drawDrop(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx,p.sy);
-  const g=ctx.createLinearGradient(-p.r*.65,-p.r,-p.r*.05,p.r*1.2);g.addColorStop(0,'#fff5d5');g.addColorStop(.16,'#e9d49b');g.addColorStop(.43,'#c5a34c');g.addColorStop(.76,'#a47d32');g.addColorStop(1,'#67491d');
-  ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=13;ctx.shadowOffsetY=7;ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-p.r*1.65);ctx.bezierCurveTo(p.r*.48,-p.r*.85,p.r*1.08,-p.r*.05,p.r*.83,p.r*.62);ctx.bezierCurveTo(p.r*.56,p.r*1.35,-p.r*.58,p.r*1.35,-p.r*.83,p.r*.62);ctx.bezierCurveTo(-p.r*1.08,-p.r*.05,-p.r*.48,-p.r*.85,0,-p.r*1.65);ctx.fill();ctx.shadowColor='transparent';
-  ctx.strokeStyle='rgba(255,248,222,.8)';ctx.lineWidth=Math.max(1,p.r*.12);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-p.r*.25,-p.r*.55);ctx.quadraticCurveTo(-p.r*.68,p.r*.05,-p.r*.4,p.r*.55);ctx.stroke();ctx.restore()
- }
- function splashPath(t,spread){
-  const lobes=17,steps=220;ctx.beginPath();
-  for(let i=0;i<=steps;i++){const a=i/steps*Math.PI*2;const wave=1+.17*Math.sin(a*lobes+.7)+.085*Math.sin(a*7-1.1)+.045*Math.sin(a*23+1.8);const jet=Math.pow(Math.max(0,Math.sin(a*9+1.4)),12)*.24;const r=spread*(wave+jet);const x=cx()+Math.cos(a)*r,y=cy()+Math.sin(a)*r*.72;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath()
- }
- function render(now){
-  const t=Math.min(1,(now-start)/duration),sec=(now-start)/1000;ctx.clearRect(0,0,w,h);
-  const impact=.78,fallEnd=.82,dropX=cx()+Math.sin(clamp(sec/0.78,0,1)*Math.PI)*w*.018,impactY=cy();
-  // A soft contact shadow grounds the falling volume in space.
-  const shadowProgress=clamp(sec/.78,0,1);ctx.save();ctx.globalAlpha=.2*shadowProgress;ctx.filter='blur(13px)';ctx.fillStyle='#061522';ctx.beginPath();ctx.ellipse(cx(),impactY+18,18+shadowProgress*35,5+shadowProgress*7,0,0,Math.PI*2);ctx.fill();ctx.restore();
-  if(sec<.86){
-   const q=clamp(sec/.78,0,1),ease=1-Math.pow(1-q,2.25),y=-h*.16+ease*(impactY+h*.16);
-   const squash=q>.88?1-(q-.88)/.12:1;const r=Math.min(w,h)*.043;
-   drawDrop({x:dropX,y:y,sx:q>.88?1+(.8-squash)*1.6:1,sy:q>.88?1-(1-squash)*.65:1.14,angle:Math.sin(sec*3)*.035,r});
-  }
-  if(sec>.69){
-   const s=clamp((sec-.69)/.55,0,1),ease=1-Math.pow(1-s,3),spread=Math.min(w,h)*(.012+ease*.39);
-   // The impact sheet grows outward, thick at its rim and thinner toward its centre.
-   ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=22;ctx.shadowOffsetY=12;splashPath(sec,spread);const g=ctx.createRadialGradient(cx()-spread*.2,cy()-spread*.22,spread*.025,cx(),cy(),spread*1.25);g.addColorStop(0,'#f0dfad');g.addColorStop(.22,'#d9c17d');g.addColorStop(.58,'#c5a34c');g.addColorStop(.86,'#a27a30');g.addColorStop(1,'#745321');ctx.fillStyle=g;ctx.fill();ctx.restore();
-   // Fine wet highlight tracing the raised, uneven splash rim.
-   ctx.save();splashPath(sec,spread*.955);ctx.strokeStyle='rgba(255,242,199,.68)';ctx.lineWidth=Math.max(1.2,spread*.018);ctx.shadowColor='rgba(255,239,190,.35)';ctx.shadowBlur=12;ctx.stroke();ctx.restore();
-   // Central pool stays rounded while the outer sheet stretches and begins to retract.
-   const pool=spread*(.35+.07*Math.sin(s*Math.PI));paintFill(cx(),cy()+spread*.025,pool*1.02,pool*.72,0,.98);
-   drops.forEach(d=>{const age=sec-.72-d.delay;if(age<0||age>d.life)return;const grav=510,dx=d.vx*age,dy=d.vy*age+.5*grav*age*age;const fade=1-age/d.life;const x=cx()+dx,y=cy()+dy;drawDrop({x,y,angle:Math.atan2(d.vy+grav*age,d.vx),r:d.r,sx:1,sy:d.elong,});});
-   // Tiny specular beads along the lip create the wet, high-viscosity finish.
-   ctx.save();for(let i=0;i<46;i++){const a=i/46*Math.PI*2+.08*Math.sin(sec*2+i);const rr=spread*(.88+.12*Math.sin(i*2.4));const x=cx()+Math.cos(a)*rr,y=cy()+Math.sin(a)*rr*.72;ctx.fillStyle=i%3?'rgba(255,239,190,.7)':'rgba(255,255,255,.82)';ctx.beginPath();ctx.ellipse(x,y,1.2+(i%4)*.45,1+(i%3)*.35,a,0,Math.PI*2);ctx.fill()}ctx.restore();
-  }
-  if(sec>2.15)intro.classList.add('is-playing');
-  if(sec<3.5)raf=requestAnimationFrame(render);else{cancelAnimationFrame(raf);intro.remove();removeEventListener('resize',resize)}
- }
- raf=requestAnimationFrame(render);
+ const video=document.createElement('video');video.autoplay=true;video.muted=true;video.loop=false;video.playsInline=true;video.preload='auto';
+ video.setAttribute('webkit-playsinline','');video.setAttribute('disablepictureinpicture','');
+ const source=document.createElement('source');source.src='https://www.pexels.com/download/video/6766160/';source.type='video/mp4';video.appendChild(source);
+ intro.appendChild(video);document.body.appendChild(intro);
+ let revealed=false;
+ function reveal(){if(revealed)return;revealed=true;intro.classList.add('is-playing');window.setTimeout(()=>intro.remove(),3550)}
+ video.addEventListener('timeupdate',()=>{if(video.duration&&video.currentTime>=Math.min(2.4,video.duration*.72))reveal()});
+ video.addEventListener('ended',reveal);
+ video.addEventListener('error',()=>{intro.remove()},{once:true});
+ const play=video.play();if(play&&play.catch)play.catch(()=>intro.remove());
+ window.setTimeout(reveal,3200);
 })();
 </script>
-<!-- END IML PHOTOREAL LIQUID PAINT INTRO -->
+<!-- END IML REAL PAINT FOOTAGE INTRO -->
 
 </body></html>
