@@ -1303,7 +1303,7 @@ body{background:#fff}
  const intro=document.createElement('div');intro.className='iml-paint-intro';intro.setAttribute('aria-hidden','true');
  const video=document.createElement('video');video.autoplay=true;video.muted=true;video.loop=false;video.playsInline=true;video.preload='auto';
  video.setAttribute('webkit-playsinline','');video.setAttribute('disablepictureinpicture','');
- const source=document.createElement('source');source.src='https://www.pexels.com/download/video/6766160/';source.type='video/mp4';video.appendChild(source);
+ const source=document.createElement('source');source.src='https://www.pexels.com/download/video/2539562/';source.type='video/mp4';video.appendChild(source);
  intro.appendChild(video);document.body.appendChild(intro);
  let revealed=false;
  function reveal(){if(revealed)return;revealed=true;intro.classList.add('is-playing');window.setTimeout(()=>intro.remove(),3550)}
