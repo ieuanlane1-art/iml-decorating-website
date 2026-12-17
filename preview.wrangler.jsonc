@@ -1,0 +1,8 @@
+{
+  "name": "iml-design-preview",
+  "workers_dev": true,
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "."
+  }
+}

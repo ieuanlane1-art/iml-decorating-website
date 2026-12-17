@@ -1,0 +1,7 @@
+# Keep build tools, repository metadata and backend source out of the preview site's static assets.
+node_modules/
+.git/
+.github/
+cloudflare-worker/
+*.wrangler/
+wrangler.jsonc

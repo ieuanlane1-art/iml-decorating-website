@@ -1,0 +1,25 @@
+name: Deploy IML Design Preview
+on:
+  push:
+    branches:
+      - design-preview
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "images/**"
+      - "preview.wrangler.jsonc"
+      - ".assetsignore"
+      - ".github/workflows/deploy-iml-preview.yml"
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Deploy preview website
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config preview.wrangler.jsonc
