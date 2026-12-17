@@ -1777,33 +1777,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </style>
 
 <style id="iml-preview-ambient-backgrounds">
-/* Stronger preview atmosphere: clearly visible navy and antique-gold light,
-   while keeping text, controls and project photography easy to read. */
-:root{--iml-ambient-gold:rgba(197,163,76,.22);--iml-ambient-blue:rgba(23,62,88,.14)}
+/* Full-page atmospheric lighting: stronger navy and antique-gold illumination
+   across every section, header and footer without covering page content. */
+:root{--iml-ambient-gold:rgba(197,163,76,.29);--iml-ambient-blue:rgba(23,62,88,.19)}
+body{
+ background-color:#f8f8f5!important;
+ background-image:
+  radial-gradient(ellipse at 8% 12%,rgba(23,62,88,.14),transparent 34%),
+  radial-gradient(ellipse at 92% 28%,rgba(197,163,76,.22),transparent 38%),
+  radial-gradient(ellipse at 18% 72%,rgba(197,163,76,.16),transparent 36%),
+  radial-gradient(ellipse at 88% 92%,rgba(23,62,88,.12),transparent 34%)!important;
+ background-attachment:fixed!important;
+ background-size:150% 150%!important;
+ animation:iml-page-atmosphere 22s ease-in-out infinite alternate;
+}
 .hero{
  background:
-  radial-gradient(ellipse at 88% 18%,rgba(197,163,76,.30),transparent 39%),
-  radial-gradient(ellipse at 5% 88%,rgba(23,62,88,.17),transparent 38%),
-  radial-gradient(ellipse at 52% 0%,rgba(229,214,169,.20),transparent 42%),
+  radial-gradient(ellipse at 88% 18%,rgba(197,163,76,.38),transparent 42%),
+  radial-gradient(ellipse at 5% 88%,rgba(23,62,88,.22),transparent 40%),
+  radial-gradient(ellipse at 52% 0%,rgba(229,214,169,.27),transparent 44%),
   linear-gradient(135deg,#f8f8f5 0%,#eef1ef 52%,#faf8f1 100%)!important;
  background-size:150% 150%,150% 150%,150% 150%,100% 100%!important;
  animation:iml-hero-atmosphere 18s ease-in-out infinite alternate;
 }
-.services,.about,#gallery,.projects,.iml-testimonials,#contact{
- position:relative;
+section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.topline,.site-header{
  background-image:
-  radial-gradient(ellipse at 2% 8%,var(--iml-ambient-blue),transparent 42%),
-  radial-gradient(ellipse at 96% 92%,var(--iml-ambient-gold),transparent 44%),
-  radial-gradient(ellipse at 58% 5%,rgba(229,214,169,.13),transparent 38%);
+  radial-gradient(ellipse at 2% 8%,rgba(23,62,88,.17),transparent 44%),
+  radial-gradient(ellipse at 96% 92%,rgba(197,163,76,.25),transparent 46%),
+  radial-gradient(ellipse at 58% 5%,rgba(229,214,169,.18),transparent 40%)!important;
  background-size:165% 165%,165% 165%,150% 150%;
  animation:iml-ambient-drift 17s ease-in-out infinite alternate;
 }
-.services{background-color:#fff}
-.about{background-color:#f7f8f6}
-#gallery{background-color:#f7f7f5}
-.projects{background-color:#fff}
-.iml-testimonials{background-color:#f5f6f6}
-#contact{background-color:#f8f8f5}
+@keyframes iml-page-atmosphere{
+ from{background-position:0% 0%,100% 10%,0% 100%,100% 90%}
+ to{background-position:70% 35%,20% 75%,85% 20%,10% 35%}
+}
 @keyframes iml-ambient-drift{
  0%{background-position:0% 0%,100% 100%,55% 0%}
  100%{background-position:100% 65%,0% 25%,20% 100%}
@@ -1813,7 +1821,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  to{background-position:70% 35%,25% 70%,75% 60%,0 0}
 }
 @media(prefers-reduced-motion:reduce){
- .services,.about,#gallery,.projects,.iml-testimonials,#contact,.hero{animation:none!important}
+ body,section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.topline,.site-header,.hero{animation:none!important}
 }
 </style>
 </body></html>
