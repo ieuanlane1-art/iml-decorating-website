@@ -1967,5 +1967,37 @@ section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.t
  }
 }
 </style>
+<style id="iml-desktop-ambient-light-layer">
+/* A dedicated moving light layer makes the ambient effect visibly animate on desktop.
+   It sits above page paint but never intercepts clicks or blocks content. */
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+ body{position:relative}
+ body:before{
+  content:"";
+  position:fixed;
+  inset:-24%;
+  z-index:999;
+  pointer-events:none;
+  opacity:.48;
+  mix-blend-mode:soft-light;
+  background:
+   radial-gradient(ellipse at 18% 28%,rgba(197,163,76,.62) 0%,rgba(197,163,76,0) 34%),
+   radial-gradient(ellipse at 78% 68%,rgba(23,62,88,.48) 0%,rgba(23,62,88,0) 38%),
+   radial-gradient(ellipse at 52% 8%,rgba(229,214,169,.48) 0%,rgba(229,214,169,0) 32%);
+  background-size:140% 140%,150% 150%,130% 130%;
+  background-position:0% 0%,100% 100%,50% 0%;
+  animation:iml-desktop-light-flow 19s ease-in-out infinite alternate;
+  will-change:transform,background-position;
+ }
+ @keyframes iml-desktop-light-flow{
+  0%{transform:translate3d(-2.5%, -1.5%, 0) scale(.98);background-position:0% 0%,100% 100%,50% 0%}
+  50%{transform:translate3d(1.5%, 2%, 0) scale(1.025);background-position:75% 30%,20% 65%,85% 55%}
+  100%{transform:translate3d(2.5%, -1%, 0) scale(1.04);background-position:100% 80%,0% 10%,15% 100%}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body:before{animation:none!important;display:none!important}
+}
+</style>
 
 </body></html>
