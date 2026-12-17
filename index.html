@@ -1291,44 +1291,44 @@ body{background:#fff}
 
 
 
-<!-- IML GOLD LIQUID PAINT DROP REVEAL — refined organic paint splash -->
-<script id="iml-paint-intro-script-v8">
+<!-- IML GOLD LIQUID PAINT DROP REVEAL — organic poured-paint splash -->
+<script id="iml-paint-intro-script-v9">
 (function(){
- const KEY='iml-gold-liquid-paint-reveal-v8';
+ const KEY='iml-gold-liquid-paint-reveal-v9';
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let seen=false;try{seen=sessionStorage.getItem(KEY)==='1'}catch(e){}
  if(reduce||seen)return;
  const style=document.createElement('style');
  style.textContent=`
  #iml-paint-intro{position:fixed;inset:0;z-index:999999;overflow:hidden;background:#101d35;pointer-events:auto;opacity:1}
- #iml-paint-intro .drop{position:absolute;left:50%;top:-18vh;width:clamp(32px,5vw,58px);height:clamp(52px,8vw,92px);transform:translateX(-50%);filter:drop-shadow(0 12px 13px rgba(0,0,0,.32));animation:iml-drop-fall .92s cubic-bezier(.55,.02,.8,.35) .18s forwards}
- #iml-paint-intro .drop:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 32% 23%,#fff5d6 0,#f0d17c 17%,#c5a34c 49%,#99702b 78%,#6e4b19 100%);border-radius:55% 45% 52% 48% / 72% 70% 30% 28%;clip-path:path("M 29 0 C 22 13 2 37 2 57 C 2 79 15 92 29 92 C 44 92 57 79 57 57 C 57 37 36 13 29 0 Z")}
- #iml-paint-intro .impact{position:absolute;left:50%;top:54%;width:clamp(170px,34vw,300px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.012);opacity:0;transform-origin:center}
- #iml-paint-intro .splash-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
- #iml-paint-intro .paint-fill{fill:url(#imlGoldPaint);stroke:#a77b2d;stroke-width:2;stroke-opacity:.22;stroke-linejoin:round}
- #iml-paint-intro .paint-glint{fill:none;stroke:#fff0bd;stroke-width:5;stroke-linecap:round;opacity:.52}
- #iml-paint-intro.is-impact .impact{animation:iml-paint-spread 2.15s cubic-bezier(.16,.72,.18,1) .02s forwards;opacity:1}
- #iml-paint-intro.is-impact .drop{opacity:0;transition:opacity .07s}
+ #iml-paint-intro .drop{position:absolute;left:50%;top:-18vh;width:52px;height:52px;transform:translateX(-50%);filter:drop-shadow(0 10px 12px rgba(0,0,0,.32));animation:iml-drop-fall .9s cubic-bezier(.55,.02,.8,.35) .18s forwards}
+ #iml-paint-intro .drop:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 25%,#fff4cf 0,#f0d17c 19%,#c5a34c 52%,#8f6725 100%);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+ #iml-paint-intro .impact{position:absolute;left:50%;top:54%;width:min(68vw,330px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.015);opacity:0}
+ #iml-paint-intro .splash-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 10px rgba(0,0,0,.18))}
+ #iml-paint-intro .paint{fill:url(#imlGoldPaint);stroke:#a47a30;stroke-width:2;stroke-opacity:.2;stroke-linejoin:round}
+ #iml-paint-intro .shine{fill:none;stroke:#fff1c2;stroke-width:5;stroke-linecap:round;opacity:.48}
+ #iml-paint-intro.is-impact .impact{animation:iml-paint-spread 2.2s cubic-bezier(.16,.72,.18,1) .02s forwards;opacity:1}
+ #iml-paint-intro.is-impact .drop{opacity:0;transition:opacity .06s}
  #iml-paint-intro.is-exit{animation:iml-paint-exit .72s ease forwards}
- @keyframes iml-drop-fall{0%{top:-18vh;transform:translateX(-50%) scale(.86,1.12)}78%{top:49%;transform:translateX(-50%) scale(1.08,.88)}100%{top:52%;transform:translateX(-50%) scale(.78,1.18)}}
- @keyframes iml-paint-spread{0%{transform:translate(-50%,-50%) scale(.012)}18%{transform:translate(-50%,-50%) scale(.92)}35%{transform:translate(-50%,-50%) scale(1.35,.92)}58%{transform:translate(-50%,-50%) scale(4.8,4.1)}100%{transform:translate(-50%,-50%) scale(24,24)}}
+ @keyframes iml-drop-fall{0%{top:-18vh;transform:translateX(-50%) rotate(-45deg) scale(.82)}78%{top:49%;transform:translateX(-50%) rotate(-45deg) scale(1.08)}100%{top:52%;transform:translateX(-50%) rotate(-45deg) scale(.8)}}
+ @keyframes iml-paint-spread{0%{transform:translate(-50%,-50%) scale(.015)}16%{transform:translate(-50%,-50%) scale(.82)}31%{transform:translate(-50%,-50%) scale(1.28,.9)}56%{transform:translate(-50%,-50%) scale(4.7,4.1)}100%{transform:translate(-50%,-50%) scale(25,25)}}
  @keyframes iml-paint-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
  @media(prefers-reduced-motion:reduce){#iml-paint-intro{display:none!important}}
  `;
  document.head.appendChild(style);
  const intro=document.createElement('div');intro.id='iml-paint-intro';intro.setAttribute('aria-hidden','true');
- intro.innerHTML=`<div class="drop"></div><div class="impact"><svg class="splash-art" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <defs><radialGradient id="imlGoldPaint" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fff0bd"/><stop offset=".2" stop-color="#edcf78"/><stop offset=".55" stop-color="#c5a34c"/><stop offset="1" stop-color="#98702c"/></radialGradient></defs>
- <path class="paint-fill" d="M250 18 C270 54 280 76 305 91 C328 68 339 45 357 31 C360 67 354 91 376 111 C411 98 432 81 461 79 C444 111 424 130 428 158 C466 174 484 186 498 211 C458 207 436 207 416 227 C436 263 457 281 472 315 C435 302 408 284 381 292 C378 331 390 360 384 395 C359 366 343 344 316 344 C292 380 287 418 263 453 C251 414 249 383 224 365 C192 388 174 421 140 440 C153 398 171 371 157 343 C117 341 88 354 51 346 C81 320 109 306 111 276 C80 251 45 244 13 217 C56 209 86 213 108 190 C94 151 71 128 63 91 C101 111 124 130 152 119 C168 80 167 47 190 14 C204 55 207 83 233 101 C242 77 241 46 250 18 Z"/>
- <path class="paint-fill" d="M246 78 C291 93 331 116 354 154 C390 175 407 211 392 250 C414 287 385 331 347 341 C323 380 276 396 238 370 C195 387 153 358 148 318 C111 289 116 244 143 215 C138 170 176 137 215 135 C222 107 232 91 246 78 Z"/>
- <path class="paint-fill" d="M74 153 C52 134 35 112 29 86 C57 96 77 111 91 135 Z M421 104 C441 81 465 67 491 65 C477 91 458 109 432 122 Z M448 352 C475 361 492 380 500 406 C469 399 450 384 438 366 Z M87 389 C62 408 39 426 15 454 C20 419 42 392 72 375 Z"/>
- <path class="paint-glint" d="M162 190 C190 146 238 132 277 142 M302 160 C334 173 356 193 365 218 M165 284 C169 316 190 338 217 347"/>
- <path class="paint-fill" d="M109 95 C96 78 91 57 98 38 C116 53 126 70 127 91 Z M378 55 C397 42 419 38 440 46 C424 62 406 70 385 68 Z M31 278 C12 266 2 249 0 228 C20 236 34 251 41 269 Z M455 250 C476 244 493 248 500 260 C482 274 467 278 449 270 Z"/>
+ intro.innerHTML=`<div class="drop"></div><div class="impact"><svg class="splash-art" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+ <defs><radialGradient id="imlGoldPaint" cx="32%" cy="25%" r="78%"><stop offset="0" stop-color="#fff0bd"/><stop offset=".22" stop-color="#edcf78"/><stop offset=".62" stop-color="#c5a34c"/><stop offset="1" stop-color="#98702c"/></radialGradient></defs>
+ <!-- One continuous, soft-edged puddle with rounded splash lobes -->
+ <path class="paint" d="M248 48 C263 68 265 96 283 112 C302 126 319 105 337 91 C357 76 371 83 371 105 C370 126 350 145 360 160 C372 179 407 165 427 175 C450 187 438 207 417 217 C396 227 383 233 389 250 C396 270 432 278 443 297 C455 318 432 331 409 327 C384 323 366 309 350 324 C334 340 350 369 340 388 C328 411 307 395 293 376 C278 357 261 355 248 375 C235 397 229 429 208 433 C184 436 182 407 183 384 C184 360 170 347 150 357 C127 369 107 393 87 382 C67 370 87 343 104 327 C122 309 120 291 99 282 C76 273 43 273 39 251 C35 229 68 223 91 219 C115 215 126 199 111 181 C95 161 67 144 76 123 C85 102 114 118 136 130 C158 143 176 137 180 115 C184 91 180 59 199 51 C220 43 230 77 238 98 C243 112 251 111 256 96 C260 79 255 61 248 48 Z"/>
+ <!-- Small rounded satellite drops, not sharp spikes -->
+ <path class="paint" d="M71 174 C49 163 36 146 39 129 C58 132 77 148 84 165 C87 174 81 179 71 174Z M405 119 C417 99 439 89 457 94 C448 113 428 127 411 130 C402 131 400 126 405 119Z M430 360 C451 357 469 369 474 386 C453 390 433 380 425 369 C421 364 424 361 430 360Z M55 337 C35 348 17 367 15 385 C39 382 58 365 64 348 C66 341 62 335 55 337Z M251 12 C264 20 273 34 272 47 C256 43 244 31 242 19 C241 12 246 9 251 12Z"/>
+ <path class="shine" d="M133 190 C157 157 193 150 221 157 M279 151 C311 158 332 176 343 199 M139 284 C150 310 172 326 194 329"/>
  </svg></div>`;
  const oldHtml=document.documentElement.style.overflow,oldBody=document.body.style.overflow;
  document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';document.body.appendChild(intro);
  let done=false;function finish(){if(done)return;done=true;try{sessionStorage.setItem(KEY,'1')}catch(e){}intro.remove();style.remove();document.documentElement.style.overflow=oldHtml;document.body.style.overflow=oldBody}
- const impact=()=>{if(done)return;intro.classList.add('is-impact');setTimeout(()=>intro.classList.add('is-exit'),2650);setTimeout(finish,3400)};
+ const impact=()=>{if(done)return;intro.classList.add('is-impact');setTimeout(()=>intro.classList.add('is-exit'),2700);setTimeout(finish,3450)};
  const timer=setTimeout(impact,1080);
  intro.addEventListener('animationend',e=>{if(e.animationName==='iml-paint-exit')finish()});
  window.addEventListener('pagehide',()=>{clearTimeout(timer);finish()},{once:true});
