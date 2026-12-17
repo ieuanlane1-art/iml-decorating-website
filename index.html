@@ -1004,4 +1004,98 @@ footer:before{content:"";position:absolute;top:0;left:50%;width:min(70vw,800px);
 </script>
 <!-- END IML PAINTED CONTENT REVEAL -->
 
+
+<!-- IML REALISTIC PAINTBRUSH REVEAL — refined from mobile feedback -->
+<style id="iml-paintbrush-refinement">
+/* Override the experimental reveal timings and remove the old floating brush motion. */
+#iml-paint-stage{position:fixed!important;inset:0!important;z-index:99999!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .25s ease,visibility .25s ease!important;overflow:hidden!important}
+#iml-paint-stage.is-active{opacity:1!important;visibility:visible!important}
+#iml-paint-swipe{display:none!important}
+#iml-paint-brush{
+ position:absolute!important;left:var(--iml-brush-x,0px)!important;top:var(--iml-brush-y,0px)!important;
+ right:auto!important;width:clamp(150px,19vw,205px)!important;height:auto!important;
+ transform:translate3d(-5%,-52%,0)!important;transform-origin:8% 50%!important;
+ transition:left 1.65s cubic-bezier(.22,.72,.2,1),top .18s ease!important;
+ animation:none!important;filter:drop-shadow(0 9px 9px rgba(16,46,67,.24))!important;
+}
+.iml-painted-content{
+ clip-path:inset(0 100% 0 0)!important;opacity:1!important;transform:none!important;
+ transition:clip-path 1.65s cubic-bezier(.22,.72,.2,1)!important;
+ will-change:clip-path!important;
+}
+.iml-painted-content.is-painted{clip-path:inset(0 0 0 0)!important}
+@media(max-width:700px){#iml-paint-brush{width:142px!important}}
+@media(prefers-reduced-motion:reduce){.iml-painted-content{clip-path:none!important;transition:none!important}#iml-paint-stage{display:none!important}}
+</style>
+<script id="iml-realistic-paintbrush-queue">
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const stage=document.getElementById('iml-paint-stage');
+ const brush=document.getElementById('iml-paint-brush');
+ if(!stage||!brush)return;
+
+ /* A more recognisable horizontal decorator's brush: bristles lead, handle trails. */
+ brush.setAttribute('viewBox','0 0 280 100');
+ brush.innerHTML='<defs>'+
+  '<linearGradient id="iml-real-handle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#315d78"/><stop offset=".48" stop-color="#173e58"/><stop offset="1" stop-color="#0c293d"/></linearGradient>'+
+  '<linearGradient id="iml-real-ferrule" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8e9bd"/><stop offset=".45" stop-color="#c5a34c"/><stop offset="1" stop-color="#94712d"/></linearGradient>'+
+  '<linearGradient id="iml-real-bristle" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f5efdf"/><stop offset=".55" stop-color="#d8c99f"/><stop offset="1" stop-color="#a99b79"/></linearGradient>'+
+  '<linearGradient id="iml-real-paint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c5a34c" stop-opacity=".15"/><stop offset=".55" stop-color="#e5d6a9" stop-opacity=".7"/><stop offset="1" stop-color="#c5a34c" stop-opacity=".12"/></linearGradient></defs>'+
+  '<path d="M8 24 Q3 22 6 16 L11 8 Q14 3 20 5 L224 35 Q238 37 239 49 Q240 61 225 64 L20 94 Q12 96 8 89 L4 81 Q1 75 8 70 L35 53 L8 36Z" fill="url(#iml-real-handle)" stroke="#0b293d" stroke-width="2"/>'+
+  '<path d="M35 21 L66 16 L75 82 L39 78 Q31 51 35 21Z" fill="url(#iml-real-ferrule)" stroke="#94712d" stroke-width="2"/>'+
+  '<path d="M62 18 Q81 12 96 15 L110 18 L110 80 L95 84 Q78 86 65 78Z" fill="url(#iml-real-bristle)" stroke="#a99b79" stroke-width="1.5"/>'+
+  '<path d="M69 23 L69 77 M76 20 L77 80 M84 18 L85 82 M92 17 L94 81 M100 17 L101 80" stroke="#fff9e9" stroke-width="2" opacity=".58"/>'+
+  '<path d="M7 51 Q42 40 66 48" fill="none" stroke="#d8e5ea" stroke-width="2" opacity=".3"/>'+
+  '<path d="M10 56 Q48 45 68 53" fill="none" stroke="url(#iml-real-paint)" stroke-width="5" opacity=".8"/>';
+ const selectors=[
+  '.hero-content .eyebrow','.hero-content h1','.hero-content>p','.hero-actions','.trust-line','.hero-visual',
+  '.proof-item','.section-head','.service-card','.about-content','.about-art',
+  '.projects .project','.step','.iml-reviews','.iml-testimonials .testimonials-heading',
+  '.iml-testimonials .testimonial-card','.contact-info','.form-card',
+  'footer .footer-brand','footer .footer-links'
+ ];
+ const nodes=[...new Set(selectors.flatMap(s=>Array.from(document.querySelectorAll(s))))];
+ nodes.forEach(el=>el.classList.add('iml-painted-content'));
+
+ const queue=[];
+ const queued=new WeakSet();
+ let running=false;
+ function enqueue(el){
+  if(!el||queued.has(el)||el.classList.contains('is-painted'))return;
+  queued.add(el);queue.push(el);runQueue();
+ }
+ function runQueue(){
+  if(running||!queue.length)return;
+  running=true;
+  const el=queue.shift();
+  const rect=el.getBoundingClientRect();
+  const left=Math.max(4,Math.min(innerWidth-160,rect.left-24));
+  const top=Math.max(46,Math.min(innerHeight-46,rect.top+Math.min(rect.height*.22,55)));
+  stage.style.setProperty('--iml-brush-x',left+'px');
+  stage.style.setProperty('--iml-brush-y',top+'px');
+  stage.classList.add('is-active');
+  /* Give the brush time to travel across the full element before the next one starts. */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-painted')));
+  const duration=Math.max(1500,Math.min(2600,rect.width*2.2));
+  window.setTimeout(()=>{
+   if(queue.length){running=false;runQueue()}
+   else{running=false;window.setTimeout(()=>stage.classList.remove('is-active'),550)}
+  },duration);
+ }
+ function isInView(el){const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+ function paintOpening(){
+  nodes.filter(isInView).forEach(enqueue);
+ }
+ window.addEventListener('load',paintOpening,{once:true});
+ window.setTimeout(paintOpening,120);
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){enqueue(entry.target);observer.unobserve(entry.target)}});
+  },{threshold:.04,rootMargin:'0px 0px -20px 0px'});
+  nodes.forEach(el=>observer.observe(el));
+ }else nodes.forEach(el=>{if(isInView(el))enqueue(el)});
+})();
+</script>
+<!-- END IML REALISTIC PAINTBRUSH REVEAL -->
+
 </body></html>
