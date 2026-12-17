@@ -1279,122 +1279,44 @@ body{background:#fff}
 
 
 
-<!-- IML TYPEWRITER EXPERIENCE — preview branch only -->
-<style id="iml-typewriter-style">
-.iml-type-run{display:inline;white-space:pre-wrap}
-.iml-type-char{display:inline;opacity:0;animation:iml-type-character .12s ease-out forwards;animation-delay:var(--iml-type-delay,0ms);will-change:opacity,filter}
-@keyframes iml-type-character{0%{opacity:0;filter:blur(4px);text-shadow:0 0 12px rgba(197,163,76,.7)}65%{opacity:1;filter:blur(0);text-shadow:0 0 5px rgba(197,163,76,.25)}100%{opacity:1;filter:none;text-shadow:none}}
-.iml-type-caret{position:relative}
-.iml-type-caret:after{content:"";display:inline-block;width:2px;height:.9em;margin-left:2px;vertical-align:-.08em;background:var(--gold);box-shadow:0 0 12px rgba(197,163,76,.65);animation:iml-type-blink .72s steps(2,start) infinite}
-@keyframes iml-type-blink{to{opacity:0}}
-.iml-type-complete .iml-type-caret:after{opacity:0;animation:none}
-.iml-type-char.iml-type-space{white-space:pre}
-@media(prefers-reduced-motion:reduce){.iml-type-char{opacity:1!important;animation:none!important;filter:none!important}.iml-type-caret:after{display:none!important}}
+
+
+
+
+<!-- IML SAFE TYPE REVEAL — preserves natural text layout -->
+<style id="iml-safe-type-reveal">
+.iml-safe-type{clip-path:inset(0 100% 0 0);opacity:.01;transition:clip-path 1.15s steps(28,end),opacity .18s ease;will-change:clip-path}
+.iml-safe-type.iml-safe-type-in{clip-path:inset(0 0 0 0);opacity:1}
+@media(max-width:700px){.iml-safe-type{transition:clip-path 1.05s steps(22,end),opacity .18s ease}}
+@media(prefers-reduced-motion:reduce){.iml-safe-type,.iml-safe-type.iml-safe-type-in{clip-path:none!important;opacity:1!important;transition:none!important}}
 </style>
-<script id="iml-typewriter-script">
+<script id="iml-safe-type-reveal-script">
 (function(){
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduce)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const selectors=[
-  '.brand-text','.topline-item','.nav-links a','.hero-content h1','.hero-content .eyebrow',
-  '.hero-content p','.hero-content .btn','.trust-line',
-  '.proof-item','.section-head .eyebrow','.section-head .section-title','.section-head .section-copy',
-  '.service-num','.service-card h3','.service-card p','.service-card .text-link',
+  '.brand-text','.topline-item','.nav-links a','.hero-content .eyebrow','.hero-content h1',
+  '.hero-content>p','.hero-content .btn','.proof-item b','.proof-item span',
+  '.section-head .eyebrow','.section-head .section-title','.section-head .section-copy',
+  '.service-card h3','.service-card p','.service-card .text-link',
   '.about-content h2','.about-content p','.check-list li',
   '.project-caption','.step-num','.step h3','.step p',
   '.testimonial-card','.contact-info h2','.contact-info p','.contact-detail',
   '.contact-social-link','.form-card h3','.form-card>p','.field label',
-  '.form-card button','.footer-brand b','.footer-brand span','.footer-links a','.footer-bottom'
+  '.footer-brand b','.footer-brand span','.footer-links a','.footer-bottom'
  ];
- const prepared=new WeakMap(), started=new WeakSet();
- function prepare(el){
-  if(prepared.has(el))return prepared.get(el);
-  const nodes=[];
-  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
-   acceptNode(node){
-    if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-    const p=node.parentElement;
-    if(!p||p.closest('script,style,noscript,svg,textarea,input,select,option,[aria-hidden="true"],.iml-type-run'))return NodeFilter.FILTER_REJECT;
-    return NodeFilter.FILTER_ACCEPT;
-   }
-  });
-  while(walker.nextNode())nodes.push(walker.currentNode);
-  const runs=[];
-  nodes.forEach(node=>{
-   const text=node.nodeValue;
-   const wrapper=document.createElement('span');
-   wrapper.className='iml-type-run';
-   wrapper.setAttribute('role','text');
-   wrapper.setAttribute('aria-label',text);
-   const visual=document.createElement('span');
-   visual.setAttribute('aria-hidden','true');
-   let chars=[];
-   Array.from(text).forEach((character,index)=>{
-    const char=document.createElement('span');
-    char.className='iml-type-char'+(/\s/.test(character)?' iml-type-space':'');
-    char.textContent=character;
-    char.style.setProperty('--iml-type-delay',(index*19)+'ms');
-    visual.appendChild(char);
-    chars.push(char);
-   });
-   wrapper.appendChild(visual);
-   node.parentNode.replaceChild(wrapper,node);
-   runs.push({wrapper,chars});
-  });
-  prepared.set(el,runs);
-  return runs;
- }
- function start(el){
-  if(started.has(el))return;
-  started.add(el);
-  const runs=prepare(el);
-  if(!runs.length)return;
-  let offset=0,total=0;
-  runs.forEach(run=>{
-   run.chars.forEach((char,index)=>{
-    char.style.setProperty('--iml-type-delay',(offset+index*19)+'ms');
-   });
-   offset+=run.chars.length*19+90;
-   total=Math.max(total,offset);
-  });
-  const last=runs[runs.length-1];
-  if(last&&last.wrapper){
-   last.wrapper.classList.add('iml-type-caret');
-   window.setTimeout(()=>last.wrapper.classList.add('iml-type-complete'),total+250);
-  }
- }
- const elements=new Set();
+ const seen=new Set();
  selectors.forEach(selector=>document.querySelectorAll(selector).forEach(el=>{
-  if(el.closest('.steps .step'))return;
-  if(el.matches('.testimonial-card')&&el.querySelector('button,a'))return;
-  elements.add(el);
+  if(seen.has(el)||el.closest('.steps .step'))return;
+  if(el.matches('a,button')&&el.children.length>0)return;
+  seen.add(el);
+  el.classList.add('iml-safe-type');
  }));
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){start(entry.target);observer.unobserve(entry.target)}
- }),{threshold:.08,rootMargin:'0px 0px -3% 0px'});
- elements.forEach(el=>{
-  if(el.closest('.nav-links')&& !el.closest('.nav-links').classList.contains('open'))return;
-  observer.observe(el);
- });
- const nav=document.querySelector('.nav-links');
- if(nav){
-  const navObserver=new MutationObserver(()=>{
-   if(nav.classList.contains('open'))nav.querySelectorAll('a').forEach(el=>{if(!started.has(el)){observer.observe(el)}});
-  });
-  navObserver.observe(nav,{attributes:true,attributeFilter:['class']});
- }
- const process=document.querySelector('.steps');
- if(process){
-  const processObserver=new MutationObserver(records=>records.forEach(record=>{
-   record.addedNodes.forEach(node=>{
-    if(node.nodeType===1&&node.classList.contains('iml-step-revealed'))start(node);
-   });
-   if(record.target.classList&&record.target.classList.contains('step')&&record.target.classList.contains('iml-step-revealed'))start(record.target);
-  }));
-  process.querySelectorAll('.step').forEach(step=>processObserver.observe(step,{attributes:true,attributeFilter:['class']}));
- }
+  if(entry.isIntersecting){entry.target.classList.add('iml-safe-type-in');observer.unobserve(entry.target)}
+ }),{threshold:.08,rootMargin:'0px 0px -2% 0px'});
+ seen.forEach(el=>observer.observe(el));
 })();
 </script>
-<!-- END IML TYPEWRITER EXPERIENCE -->
+<!-- END IML SAFE TYPE REVEAL -->
 
 </body></html>
