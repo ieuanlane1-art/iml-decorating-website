@@ -1777,22 +1777,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </style>
 
 <style id="iml-preview-ambient-backgrounds">
-/* Preview-only atmospheric treatment: subtle navy/gold light, never competing
-   with the photography or copy. */
-:root{--iml-ambient-gold:rgba(197,163,76,.095);--iml-ambient-blue:rgba(23,62,88,.055)}
+/* Stronger preview atmosphere: clearly visible navy and antique-gold light,
+   while keeping text, controls and project photography easy to read. */
+:root{--iml-ambient-gold:rgba(197,163,76,.22);--iml-ambient-blue:rgba(23,62,88,.14)}
 .hero{
  background:
-  radial-gradient(ellipse at 88% 18%,rgba(197,163,76,.15),transparent 34%),
-  radial-gradient(ellipse at 5% 88%,rgba(23,62,88,.075),transparent 32%),
-  linear-gradient(135deg,#f8f8f5 0%,#f2f4f3 52%,#faf9f5 100%)!important;
+  radial-gradient(ellipse at 88% 18%,rgba(197,163,76,.30),transparent 39%),
+  radial-gradient(ellipse at 5% 88%,rgba(23,62,88,.17),transparent 38%),
+  radial-gradient(ellipse at 52% 0%,rgba(229,214,169,.20),transparent 42%),
+  linear-gradient(135deg,#f8f8f5 0%,#eef1ef 52%,#faf8f1 100%)!important;
+ background-size:150% 150%,150% 150%,150% 150%,100% 100%!important;
+ animation:iml-hero-atmosphere 18s ease-in-out infinite alternate;
 }
 .services,.about,#gallery,.projects,.iml-testimonials,#contact{
  position:relative;
  background-image:
-  radial-gradient(ellipse at 2% 8%,var(--iml-ambient-blue),transparent 34%),
-  radial-gradient(ellipse at 96% 92%,var(--iml-ambient-gold),transparent 36%);
- background-size:140% 140%;
- animation:iml-ambient-drift 24s ease-in-out infinite alternate;
+  radial-gradient(ellipse at 2% 8%,var(--iml-ambient-blue),transparent 42%),
+  radial-gradient(ellipse at 96% 92%,var(--iml-ambient-gold),transparent 44%),
+  radial-gradient(ellipse at 58% 5%,rgba(229,214,169,.13),transparent 38%);
+ background-size:165% 165%,165% 165%,150% 150%;
+ animation:iml-ambient-drift 17s ease-in-out infinite alternate;
 }
 .services{background-color:#fff}
 .about{background-color:#f7f8f6}
@@ -1801,21 +1805,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .iml-testimonials{background-color:#f5f6f6}
 #contact{background-color:#f8f8f5}
 @keyframes iml-ambient-drift{
- 0%{background-position:0% 0%,100% 100%}
- 100%{background-position:100% 65%,0% 25%}
+ 0%{background-position:0% 0%,100% 100%,55% 0%}
+ 100%{background-position:100% 65%,0% 25%,20% 100%}
 }
-/* Fine, low-contrast texture adds depth to pale sections on large displays. */
-@media(min-width:900px){
- .services,.about,#gallery,.projects,.iml-testimonials,#contact{
-  background-blend-mode:normal,normal;
- }
- .hero{background-size:140% 140%,140% 140%,100% 100%!important;animation:iml-hero-atmosphere 28s ease-in-out infinite alternate}
- @keyframes iml-hero-atmosphere{
-  from{background-position:100% 0%,0% 100%,0 0}
-  to{background-position:70% 30%,25% 70%,0 0}
- }
+@keyframes iml-hero-atmosphere{
+ from{background-position:100% 0%,0% 100%,50% 0%,0 0}
+ to{background-position:70% 35%,25% 70%,75% 60%,0 0}
 }
-/* Keep the extra movement gentle and fully optional. */
 @media(prefers-reduced-motion:reduce){
  .services,.about,#gallery,.projects,.iml-testimonials,#contact,.hero{animation:none!important}
 }
