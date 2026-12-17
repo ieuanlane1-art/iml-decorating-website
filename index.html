@@ -171,7 +171,7 @@ const menuToggle=document.getElementById('menuToggle');const navLinks=document.g
       const galleryOrder=[9,30,26,10,20,16,21,31,41,42,5,12,22,32,34,6,2,8,13,11,4,3,7,17,24,19,29,28,14,27,38,37,39,36,15,18,23,44,45,25,33,35,1,43,40];
       const getPhotoName=photo=>typeof photo==='string'?photo:(photo.key||photo.name||photo.filename||photo.url||photo.src||photo.imageUrl||'');
       const getOrder=photo=>{
-        const match=String(getPhotoName(photo)).match(/(?:^|\\/)(\\d{1,2})[-_]/);
+        const match=String(getPhotoName(photo)).match(/(?:^|\/)(\d{1,2})[-_]/);
         if(!match)return Number.MAX_SAFE_INTEGER;
         const number=Number(match[1]);
         const position=galleryOrder.indexOf(number);
