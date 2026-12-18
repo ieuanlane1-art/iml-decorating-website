@@ -240,6 +240,14 @@ footer .footer-bottom{justify-content:space-between!important;text-align:left!im
  .topline-track{animation:none!important;transform:none!important}
 }
 </style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/iml-app-icon.svg">
+<meta name="theme-color" content="#173e58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IML Decorating">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 </head>
 <body>
 <div class="topline" aria-label="IML Decorating Services — Professional painting and decorating — Quality in every detail"><div class="topline-inner"><div class="topline-track"><div class="topline-group"><span class="topline-item"><strong>IML Decorating Services</strong></span><span class="topline-separator">✦</span><span class="topline-item">Professional painting &amp; decorating</span><span class="topline-separator">✦</span><span class="topline-item">Quality in every detail</span><span class="topline-separator">✦</span><span class="topline-item">Proudly serving Bridgend and South Wales</span><span class="topline-separator">✦</span></div><div class="topline-group"><span class="topline-item"><strong>IML Decorating Services</strong></span><span class="topline-separator">✦</span><span class="topline-item">Professional painting &amp; decorating</span><span class="topline-separator">✦</span><span class="topline-item">Quality in every detail</span><span class="topline-separator">✦</span><span class="topline-item">Proudly serving Bridgend and South Wales</span><span class="topline-separator">✦</span></div><div class="topline-group" aria-hidden="true"><span class="topline-item"><strong>IML Decorating Services</strong></span><span class="topline-separator">✦</span><span class="topline-item">Professional painting &amp; decorating</span><span class="topline-separator">✦</span><span class="topline-item">Quality in every detail</span><span class="topline-separator">✦</span><span class="topline-item">Proudly serving Bridgend and South Wales</span><span class="topline-separator">✦</span></div><div class="topline-group" aria-hidden="true"><span class="topline-item"><strong>IML Decorating Services</strong></span><span class="topline-separator">✦</span><span class="topline-item">Professional painting &amp; decorating</span><span class="topline-separator">✦</span><span class="topline-item">Quality in every detail</span><span class="topline-separator">✦</span><span class="topline-item">Proudly serving Bridgend and South Wales</span><span class="topline-separator">✦</span></div></div></div></div></div>
@@ -2021,4 +2029,10 @@ section,.services,.about,#gallery,.projects,.iml-testimonials,#contact,footer,.t
 }
 </style>
 
+
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(error => console.warn("IML offline support unavailable:", error)));
+}
+</script>
 </body></html>
