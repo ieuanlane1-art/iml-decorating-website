@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "IML Decorating Services",
+  "short_name": "IML Decorating",
+  "description": "Professional painting and decorating across South Wales.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f6f6",
+  "theme_color": "#173e58",
+  "icons": [
+    { "src": "/iml-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/apple-touch-icon.png?v=4", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
